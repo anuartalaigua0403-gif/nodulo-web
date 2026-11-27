@@ -1,0 +1,24 @@
+/* equipo */
+.team{display:flex;gap:18px;height:640px;margin-top:10px}
+.member{position:relative;flex:1 1 0;min-width:0;border-radius:30px;overflow:hidden;border:1px solid var(--line-2);background:#0A1430;cursor:pointer;outline:none;transition:flex-grow .8s var(--ease),border-color .4s,box-shadow .5s}
+.member::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);z-index:5}
+.member.open{flex-grow:2.9;border-color:rgba(34,211,238,.5);box-shadow:0 30px 70px -30px rgba(139,92,246,.6)}
+.member:focus-visible{border-color:var(--cyan)}
+.m-top{position:absolute;left:0;top:0;bottom:0;width:100%;transition:width .8s var(--ease);overflow:hidden}
+.member.open .m-top{width:41%}
+.m-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:brightness(.82) saturate(.95);transition:filter .6s,transform 1.2s var(--ease)}
+.member:hover .m-top img,.member.open .m-top img{filter:none;transform:scale(1.03)}
+.m-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,16,32,.55) 72%,rgba(8,16,32,.96) 100%)}
+.m-head{position:absolute;left:24px;right:24px;bottom:26px;z-index:2}
+.m-head h3{font-size:clamp(1.15rem,1.7vw,1.5rem);letter-spacing:-.01em;line-height:1.15}
+.m-role{display:block;margin:8px 0 14px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;color:var(--cyan);line-height:1.5}
+.m-more{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:#E2E8F0;padding:7px 14px;border-radius:999px;border:1px solid rgba(248,250,252,.3);background:rgba(8,16,32,.45);backdrop-filter:blur(6px);transition:opacity .4s}
+.m-more::before{content:"+";font-weight:600;color:var(--cyan)}
+.member.open .m-more{opacity:0;pointer-events:none}
+.m-bio{position:absolute;left:41%;right:0;top:0;bottom:0;padding:44px 40px 36px 38px;overflow:auto;opacity:0;transform:translateX(24px);pointer-events:none;transition:opacity .4s,transform .6s var(--ease);scrollbar-width:thin}
+.member.open .m-bio{opacity:1;transform:none;pointer-events:auto;transition-delay:.3s}
+.m-bio .kick{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:#C4B5FD}
+.m-bio h4{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.4;margin:12px 0 18px;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-bio p{color:#CBD5E1;font-size:.93rem;line-height:1.72;margin-top:12px}
+.m-bio p.ph{color:var(--gray);border:1.5px dashed rgba(148,163,184,.35);border-radius:16px;padding:22px;text-align:center}
+

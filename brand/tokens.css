@@ -1,0 +1,20 @@
+/* Nódulo · tokens de marca (fuente: Manual de Marca §07 Colores y §08 Tipografía) */
+:root{
+  --deep:#081020;      /* Azul Profundo · Confianza */
+  --deep-2:#0B1630;
+  --deep-3:#101D3D;
+  --blue:#3B82F6;      /* Azul Tech · Innovación */
+  --violet:#8B5CF6;    /* Violeta · Creatividad */
+  --cyan:#22D3EE;      /* Cian · Conexión */
+  --white:#F8FAFC;     /* Nudo Claro · Simplicidad */
+  --gray:#94A3B8;      /* Gris · Equilibrio */
+  --line:rgba(148,163,184,.14);
+  --line-2:rgba(148,163,184,.24);
+  --glass:rgba(16,29,61,.55);
+  --grad:linear-gradient(135deg,var(--blue),var(--violet)); /* 135° */
+  --radius:22px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --font-d:'Sora',system-ui,sans-serif;  /* alternativas: Montserrat, Poppins */
+  --font-b:'Sora',system-ui,sans-serif;
+  --wrap:1200px;
+}

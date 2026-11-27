@@ -1,0 +1,9 @@
+B_=f'''<section class="smhero area-violet"><div class="sm-frame h-in" style="--d:0"><img src="assets/img/fotos/12-software.webp" alt="Especialista trabajando con automatizaciones, aplicaciones y flujos" width="1376" height="768"><div class="sm-fade"></div>
+<div class="sm-txt"><nav class="crumbs"><a href="index.html">Inicio</a> <span>/</span> <a>Soluciones</a> <span>/</span> <b style="font-weight:500;color:#fff">Soluciones a medida</b></nav>
+<span class="lh-pill h-in" style="--d:1">{ic('code')} Software personalizado</span>
+<h1 class="h-in" style="--d:2">Software pensado para <span class="grad-text">cómo trabajas tú.</span></h1>
+<p class="lead h-in" style="--d:3">Cuando ninguna herramienta se ajusta a tu operación, la diseñamos contigo: módulos, integraciones y tableros que hablan el idioma de tu negocio.</p>
+<div class="hero-ctas h-in" style="--d:4"><a href="#cta" class="btn btn-primary magnetic"><span>Agenda tu diagnóstico</span> {ARROW}</a><a href="#que-hacemos" class="lh-play"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span> Qué hacemos</a></div></div></div>
+<div class="wrap"><div class="lh-feats sm-feats h-in" style="--d:5">{''.join(f'<div class="lf"><span class="lf-ic">{ic(i)}</span><span>{t}</span></div>' for i,t in MF)}</div>
+<div class="lh-bar h-in" style="--d:6">{''.join(f'<div class="lb"><span class="lb-ic">{ic(i)}</span><div><b>{t}</b><small>{d}</small></div></div>' for i,t,d in MB)}</div></div>
+</section>'''

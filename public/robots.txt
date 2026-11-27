@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# login.html y panel.html llevan noindex en la propia página (no se bloquean aquí para que Google pueda leer esa directiva).
+
+Sitemap: https://somosnodulo.com/sitemap.xml

@@ -1,0 +1,79 @@
+<style id="nlStyle">
+#nlM{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,20,.72);backdrop-filter:blur(6px);font-family:Sora,system-ui,sans-serif}
+#nlM.on{display:flex}
+#nlM .nl-box{width:min(460px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:24px;padding:24px;background:#0d1834;color:#F8FAFC;border:1px solid rgba(148,163,184,.25);box-shadow:0 40px 90px -30px rgba(0,0,0,.9);position:relative}
+#nlM h2{margin:0 0 6px;font-size:21px;line-height:1.25}
+#nlM p{margin:0 0 16px;color:#94A3B8;font-size:14px;line-height:1.5}
+#nlM label,#nlM .nl-l{display:block;margin:14px 0 8px;font-size:13px;font-weight:600;color:#cbd5e1}
+#nlM input[type=text],#nlM textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(148,163,184,.28);background:#0a1430;color:#F8FAFC;font:inherit;font-size:15px}
+#nlM textarea{min-height:64px;resize:vertical}
+#nlM input:focus,#nlM textarea:focus{outline:none;border-color:#22D3EE}
+#nlM .nl-c{display:flex;flex-wrap:wrap;gap:8px}
+#nlM .nl-c button{padding:9px 13px;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:transparent;color:#e2e8f0;font:inherit;font-size:13px;cursor:pointer;min-height:40px}
+#nlM .nl-c button[aria-pressed=true]{background:linear-gradient(135deg,#3B82F6,#8B5CF6);border-color:transparent;color:#fff}
+#nlM .nl-err{display:none;margin-top:8px;color:#fca5a5;font-size:12.5px}
+#nlM .nl-act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+#nlM .nl-go{flex:1;min-width:200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:999px;border:0;background:#25D366;color:#062b16;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+#nlM .nl-go svg{width:18px;height:18px}
+#nlM .nl-cx{padding:14px 18px;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:transparent;color:#e2e8f0;font:inherit;font-size:14px;cursor:pointer}
+#nlM .nl-n{margin-top:12px;font-size:11.5px;color:#94A3B8}
+#nlM .nl-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(148,163,184,.3);background:transparent;color:#F8FAFC;cursor:pointer}
+</style>
+<script id="nlScript">
+(function(){
+  if(window.__nodLead)return;window.__nodLead=1;
+  var NUM='573011288232';
+  var T={es:{t:'Cuéntanos un poco antes de escribirnos',p:'Así llegas a WhatsApp con un mensaje listo y nuestro equipo sabe cómo ayudarte desde el primer momento.',n:'¿Cómo te llamas?',ph:'Tu nombre',i:'¿Qué te interesa?',more:'¿Algo más que quieras contarnos? (opcional)',err1:'Escribe tu nombre para continuar.',err2:'Elige al menos un servicio de interés.',go:'Continuar a WhatsApp',cx:'Cancelar',note:'Usamos estos datos solo para atenderte por WhatsApp.',
+    opts:['Páginas webs para emprendedores y empresas','Tienda virtual','Dashboards','Nódulo Conversa (WhatsApp y canales)','Flujos y automatización','Agentes de IA','Software a medida','Precios y planes','Oficina Virtual 3D','Academia Nódulo','Otro tema'],
+    msg:function(n,i,m){return 'Hola, soy '+n+'. Vengo del sitio web de Nódulo y me interesa: '+i+'.'+(m?' '+m:'')+' ¿Me pueden orientar?'}},
+   en:{t:'Tell us a little before you message us',p:'This way you reach WhatsApp with a ready message and our team knows how to help you from the start.',n:'What is your name?',ph:'Your name',i:'What are you interested in?',more:'Anything else you want to tell us? (optional)',err1:'Enter your name to continue.',err2:'Choose at least one service of interest.',go:'Continue to WhatsApp',cx:'Cancel',note:'We use this information only to assist you on WhatsApp.',
+    opts:['Websites for entrepreneurs and businesses','Online store','Dashboards','Nódulo Conversa (WhatsApp and channels)','Workflows and automation','AI agents','Custom software','Prices and plans','3D Virtual Office','Nódulo Academy','Other topic'],
+    msg:function(n,i,m){return 'Hi, I’m '+n+'. I came from the Nódulo website and I’m interested in: '+i+'.'+(m?' '+m:'')+' Could you guide me?'}}};
+  var M,pend=null,sel={};
+  function L(){return (window.NODI18N&&NODI18N.lang&&NODI18N.lang()==='en')?'en':'es'}
+  var WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2.2 17.7L1 23l5.4-1.4A11.8 11.8 0 0 0 12 23.5 11.8 11.8 0 0 0 20.5 3.5zM12 21.5a9.6 9.6 0 0 1-4.9-1.3l-.4-.2-3.2.8.9-3.1-.2-.4A9.6 9.6 0 1 1 12 21.5zm5.3-7.2c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a7.8 7.8 0 0 1-3.9-3.4c-.3-.5.3-.5.8-1.5a.6.6 0 0 0 0-.5c-.1-.1-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.700 3.700 0 0 0-1.1 2.700 6.400 6.400 0 0 0 1.300 3.400 14.700 14.700 0 0 0 5.600 5c2.100.9 2.900.9 3.400.8a2.900 2.900 0 0 0 1.900-1.300 2.300 2.300 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg>';
+  function build(){
+    var t=T[L()];if(M)M.remove();
+    M=document.createElement('div');M.id='nlM';M.setAttribute('data-noi18n','');M.setAttribute('role','dialog');M.setAttribute('aria-modal','true');M.setAttribute('aria-labelledby','nlT');
+    var chips=t.opts.map(function(o,k){if(k===1||k===2)return '';return '<button type="button" data-k="'+k+'" aria-pressed="false">'+o+'</button>'}).join('');
+    M.innerHTML='<div class="nl-box"><button class="nl-x" type="button" aria-label="'+t.cx+'">✕</button><h2 id="nlT">'+t.t+'</h2><p>'+t.p+'</p>'+
+     '<label for="nlN">'+t.n+'</label><input id="nlN" type="text" maxlength="60" autocomplete="name" placeholder="'+t.ph+'">'+
+     '<div class="nl-l">'+t.i+'</div><div class="nl-c">'+chips+'</div>'+
+     '<label for="nlO">'+t.more+'</label><textarea id="nlO" maxlength="200"></textarea>'+
+     '<div class="nl-err" id="nlE" role="alert"></div>'+
+     '<div class="nl-act"><button class="nl-go" type="button">'+WAI+t.go+'</button><button class="nl-cx" type="button">'+t.cx+'</button></div><div class="nl-n">'+t.note+'</div></div>';
+    document.body.appendChild(M);sel={};
+    try{var s=localStorage.getItem('nodLeadName');if(s)M.querySelector('#nlN').value=s}catch(e){}
+    M.addEventListener('click',function(e){
+      if(e.target===M||e.target.closest('.nl-x,.nl-cx'))return close();
+      var b=e.target.closest('.nl-c button');if(b){var k=b.dataset.k;sel[k]=!sel[k];M.querySelector('#nlE').style.display='none';b.setAttribute('aria-pressed',sel[k]?'true':'false');return}
+      if(e.target.closest('.nl-go'))go();
+    });
+    M.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='Enter'&&e.target.id==='nlN'){e.preventDefault();go()}});
+  }
+  function close(){if(M)M.classList.remove('on');document.documentElement.style.overflow='';if(pend&&pend.focus)try{pend.focus()}catch(e){}}
+  function err(m){var e=M.querySelector('#nlE');e.textContent=m;e.style.display='block'}
+  function go(){
+    var t=T[L()],n=M.querySelector('#nlN').value.trim().replace(/\s+/g,' '),ks=Object.keys(sel).filter(function(k){return sel[k]});
+    if(!n)return err(t.err1),M.querySelector('#nlN').focus();
+    if(!ks.length)return err(t.err2);
+    var i=ks.map(function(k){return t.opts[k]}).join(', '),m=M.querySelector('#nlO').value.trim();
+    try{localStorage.setItem('nodLeadName',n)}catch(e){}
+    if(m&&!/[.!?]$/.test(m))m+='.';var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(t.msg(n,i,m));
+    track('whatsapp_lead_submit',{page:location.pathname,interests:i});close();var w=window.open(url,'_blank','noopener');if(!w)location.href=url;
+  }
+  var KW=[[0,/web|p[aá]gina|landing|sitio|presencia|website|tienda|store|dashboard|tablero/i],[3,/conversa|whatsapp|canales|inbox|bandeja/i],[4,/flujo|automat|workflow/i],[5,/agente|\bia\b|\bai\b|bot|inteligencia/i],[6,/software|medida|custom|erp|integraci/i],[7,/precio|plan|costo|cotiz|price|cost|quote/i],[8,/oficina|3d/i],[9,/academia|academy|curso/i]];
+  function track(n,d){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:n},d||{}));if(top&&top!==window&&top.dataLayer)top.dataLayer.push(Object.assign({event:n},d||{}))}catch(e){}}
+  function open(a){track('whatsapp_lead_open',{page:location.pathname});pend=a;build();
+    if(a&&a.dataset&&(a.dataset.n||a.dataset.i)){var nm=M.querySelector('#nlN');if(a.dataset.n)nm.value=a.dataset.n;var it=a.dataset.i||'';
+      KW.forEach(function(p){if(p[1].test(it)){sel[p[0]]=true;var bt=M.querySelector('.nl-c button[data-k="'+p[0]+'"]');if(bt)bt.setAttribute('aria-pressed','true')}});
+      if(it&&!Object.keys(sel).length){sel[10]=true;var b2=M.querySelector('.nl-c button[data-k="10"]');if(b2)b2.setAttribute('aria-pressed','true')}
+      if(it)M.querySelector('#nlO').value=it;}
+M.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){var f=M.querySelector('#nlN');f&&f.focus()},50)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a)return;
+    e.preventDefault();e.stopPropagation();open(a);
+  },true);
+  window.__nodLeadOpen=open;
+})();
+</script>
