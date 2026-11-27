@@ -11,3 +11,5 @@
 **Precios:** el HTML base es `generator/v28/precios-oficial-v0.28.html`; los ajustes de foco están en `foco28()`.
 
 **Pendientes:** datos legales con marcas `[...]` (dirección, ciudad, NIT) en las páginas legales; reemplazar el Login/Panel demo por uno real si se desea.
+
+**Importante (Vercel):** el generador necesita Python con Pillow (`pip install pillow`) y NO se ejecuta en Vercel. Por eso `package.json` no tiene script `build`: Vercel solo publica `public/`. Regenera en tu computador y haz commit de `public/`.

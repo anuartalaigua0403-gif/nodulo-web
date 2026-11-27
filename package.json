@@ -4,7 +4,7 @@
   "private": true,
   "description": "Sitio web de Nódulo Ecosistema Digital (estático, multi-página, ES/EN).",
   "scripts": {
-    "build": "python3 generator/build/build.py",
+    "generar": "python3 generator/build/build.py",
     "preview": "npx serve public",
     "check": "python3 -m http.server 8080 --directory public"
   },
