@@ -116,7 +116,7 @@ FOOTER='''<footer>
     <div class="ft-bot"><span>© 2026 Nódulo Ecosistema Digital · Todos los derechos reservados · Barranquilla, Colombia · <a href="mailto:noduloecosistemadigital@gmail.com">noduloecosistemadigital@gmail.com</a> · <a href="https://wa.me/573011288232" target="_blank" rel="noopener">301 128 8232</a></span><span class="slogan">CONECTA · AUTOMATIZA · POTENCIA</span></div>
   </div>
 </footer>
-<div class="proto-flag">PROTOTIPO · v0.5</div>'''
+'''
 
 def cta(h='Tú pones el negocio. <span class="grad-text">Nosotros conectamos lo digital.</span>', p='Un ecosistema donde todo se conecta y fluye para hacer crecer tu negocio. En el diagnóstico revisamos cómo atiendes, vendes y te muestras hoy, y te decimos por dónde empezar.'):
     return f'''<section class="cta" id="cta"><div class="wrap"><div class="cta-box" id="ctaBox"><div class="cta-spot"></div>
