@@ -123,7 +123,7 @@ def cta(h='Tú pones el negocio. <span class="grad-text">Nosotros conectamos lo 
 <span class="eyebrow">Hablemos de tu negocio</span><h2 class="split-words">{h}</h2><p>{p}</p>
 <div class="hero-ctas"><a href="#cta" class="btn btn-primary magnetic"><span>Agenda tu diagnóstico</span> {ARROW}</a><a href="#whatsapp" id="whatsapp" class="btn btn-ghost"><svg><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a></div></div></div></section>'''
 
-HIDDEN={'tienda-virtual.html','dashboards.html'}  # ocultas en esta fase inicial (no eliminadas)
+HIDDEN={'tienda-virtual.html','dashboards.html','oficina-virtual-3d.html','academia.html'}  # ocultas en esta fase inicial (no eliminadas)
 def page(fn,title,desc,body,cur='',light=False,loader=False):
     html=f'''<!DOCTYPE html>
 <html lang="es">
@@ -283,6 +283,44 @@ for _f in _g.glob(OUT+'*.html'):
     if 'id="nlScript"' not in _s:
         _s=_s.replace('</body>',_lead+'</body>',1)
     open(_f,'w').write(_s)
+
+# ---- Próximamente (Oficina Virtual 3D y Academia): desarrollo futuro, no visible al público ----
+def _hide_soon(s):
+    R_=re.S
+    s=re.sub(r'\s*<div class="soon">Próximamente:.*?</div>(?=</div>)','',s,flags=R_)
+    s=re.sub(r'\s*<div class="nav-item has-sm" data-menu>\s*<button[^>]*>Próximamente.*?<b>Academia Nódulo</b>.*?</a></div></div>\s*</div>','',s,flags=R_)
+    s=re.sub(r'\s*<div class="acc"><button>Próximamente.*?<b>Academia Nódulo</b>.*?</a></div></div></div></div>','',s,flags=R_)
+    s=re.sub(r'<li><a href="oficina-virtual-3d\.html">Oficina 3D · 2027</a></li><li><a href="academia\.html">Academia · 2027</a></li>','',s)
+    s=re.sub(r'<div class="dd"><a href="#top"[^>]*>Próximamente.*?marzo 2027</small></span></a></div></div>','',s,flags=R_)
+    s=re.sub(r'<span class="mh">PRÓXIMAMENTE</span>.*?marzo 2027</span></a>','',s,flags=R_)
+    s=s.replace(' · <a href="oficina-virtual-3d.html" target="_blank" rel="noopener">Oficina Virtual 3D</a>','')
+    s=re.sub(r'<a href="oficina-virtual-3d\.html"><g transform.*?</g></a>\s*','',s,flags=R_)
+    s=re.sub(r'<a href="academia\.html"><g transform.*?</g></a>\s*','',s,flags=R_)
+    s=s.replace(' Y estamos construyendo la Oficina Virtual 3D y la Academia Nódulo.','')
+    s=s.replace("<br>• En desarrollo: ${L('oficina-virtual-3d.html','Oficina Virtual 3D')} y ${L('academia.html','Academia Nódulo')}.",'')
+    s=re.sub(r"\n   \{k:\['oficina','oficina virtual'.*?\n","\n",s,flags=R_)
+    s=re.sub(r"\n   \{k:\['academia','curso'.*?\n","\n",s,flags=R_)
+    s=s.replace("oficina-virtual-3d.html (Oficina Virtual 3D, próximamente), academia.html (Academia, próximamente), ",'')
+    s=s.replace(",'Oficina 3D','Hablar con un asesor']",",'Hablar con un asesor']")
+    s=s.replace(', la Oficina 3D, la Academia o lo que necesites',' o lo que necesites')
+    s=s.replace("'Precios y planes','Oficina Virtual 3D','Academia Nódulo','Otro tema'","'Precios y planes','Otro tema'")
+    s=re.sub(r'<a class="cat" href="#oficina"[^>]*><i></i>Oficina Virtual 3D</a>','',s)
+    s=re.sub(r'<section class="fgroup reveal" id="oficina".*?</section>','',s,flags=R_)
+    def _ld(m):
+        try:
+            d=json.loads(m.group(2))
+            if isinstance(d,dict) and 'mainEntity' in d:
+                d['mainEntity']=[q for q in d['mainEntity'] if not re.search('(?i)oficina|academia',json.dumps(q,ensure_ascii=False))]
+            elif isinstance(d,dict) and '@graph' in d:
+                for n in d['@graph']:
+                    if isinstance(n,dict) and 'mainEntity' in n: n['mainEntity']=[q for q in n['mainEntity'] if not re.search('(?i)oficina|academia',json.dumps(q,ensure_ascii=False))]
+            return m.group(1)+json.dumps(d,ensure_ascii=False)+m.group(3)
+        except Exception: return m.group(0)
+    s=re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',_ld,s,flags=R_)
+    return s
+for _f in _g.glob(OUT+'*.html'):
+    _s=open(_f).read(); _n=_hide_soon(_s)
+    if _n!=_s: open(_f,'w').write(_n)
 
 # ---- Número oficial único (los legales v0.28 traen el anterior) ----
 for _f in _g.glob(OUT+'*.html'):

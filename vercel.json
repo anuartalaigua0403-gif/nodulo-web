@@ -9,6 +9,8 @@
   "redirects": [
     { "source": "/tienda-virtual.html", "destination": "/paginas-web.html", "permanent": false },
     { "source": "/dashboards.html", "destination": "/paginas-web.html", "permanent": false },
+    { "source": "/oficina-virtual-3d.html", "destination": "/", "permanent": false },
+    { "source": "/academia.html", "destination": "/", "permanent": false },
     { "source": "/landing-y-web.html", "destination": "/paginas-web.html", "permanent": true }
   ],
   "headers": [

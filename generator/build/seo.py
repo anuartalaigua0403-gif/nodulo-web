@@ -165,7 +165,7 @@ def apply(root):
         open(f,'w').write(s); done[slug]=(title,desc)
     # sitemap
     urls=[s for s in P if s not in NOINDEX and os.path.exists(root+s+'.html')]
-    order=['index','agentes-ia','nodulo-conversa','flujos-y-procesos','paginas-web','soluciones-a-medida','aplica','precios','faq','nosotros','oficina-virtual-3d','academia','aviso-legal','terminos','datos','cookies']
+    order=['index','agentes-ia','nodulo-conversa','flujos-y-procesos','paginas-web','soluciones-a-medida','aplica','precios','faq','nosotros','aviso-legal','terminos','datos','cookies']
     urls=[u for u in order if u in urls]+[u for u in urls if u not in order]
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url(u)}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n'
     open(root+'sitemap.xml','w').write(sm)
@@ -183,7 +183,6 @@ Sitio oficial: {SITE}/ · Contacto: {EMAIL} · WhatsApp {PHONE}
 
 ## Información
 - [Precios]({url('precios')}) · [Preguntas frecuentes]({url('faq')}) · [Nosotros]({url('nosotros')}) · [Aplica a tu negocio]({url('aplica')})
-- Próximamente (2027): [Oficina Virtual 3D]({url('oficina-virtual-3d')}) y [Academia]({url('academia')}).
 """)
     return done,urls
 
