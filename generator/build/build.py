@@ -251,6 +251,7 @@ def _kb(_blk):
     _blk=_re2.sub(r"   \{k:\['pagina web'.*?\n","   {k:['pagina web','sitio web','landing','web','pagina','web corporativa','portafolio de paginas'],a:`En ${L('paginas-web.html','Páginas webs para emprendedores y empresas')} hacemos landing pages y webs corporativas con diseño premium. En esa página encuentras un portafolio de ideas por sector. Los precios oficiales están en ${L('precios.html','Precios')}.`},\n",_blk,count=1)
     _blk=_re2.sub(r"   \{k:\['dashboard'.*?\n","   {k:['dashboard','tablero','indicadores','tienda virtual','tienda online','ecommerce','e commerce','vender en linea','software','software a medida','datos','reportes'],a:`Por ahora nos enfocamos en páginas web, automatización y agentes de IA. Si necesitas una tienda en línea, un tablero de indicadores o software más específico, cuéntanos tu caso y un asesor te orienta. Mira también ${L('soluciones-a-medida.html','Soluciones a medida')}.`},\n",_blk,count=1)
     _blk=_blk.replace('presencia digital y dashboards','páginas webs para emprendedores y empresas')
+    _blk=conv_txt(_blk)
     return _blk
 _blk=_kb(_blk)
 assert "Por ahora nos enfocamos" in _blk and "tiendas virtuales y dashboards" not in _blk and "Páginas webs para emprendedores" in _blk

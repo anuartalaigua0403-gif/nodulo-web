@@ -159,10 +159,10 @@ B_+=benefits('area-violet','Cómo te ayuda Nódulo Conversa','Atención consiste
   ('eye','Supervisión','Calidad, tiempos y cumplimiento de protocolos.'),
   ('chart','Indicadores en vivo','Productividad por sede, colaborador y canal.')],cid='como')
 B_+=plans_sec('area-violet','Planes de Nódulo Conversa','Mensualidad más implementación. Todos incluyen licencia de la plataforma, 2 capacitaciones (1 virtual y 1 presencial) y reporte mensual.',
-  plan_card('Inicial','Para empezar a ordenar la atención.',[('Mensualidad','$1.300.000','/ mes'),('Implementación','$1.800.000','')],['3 usuarios','WhatsApp e Instagram','1 agente de IA','2 integraciones'])+
-  plan_card('Equipo','Para equipos que atienden varios canales.',[('Mensualidad','$2.500.000','/ mes'),('Implementación','$3.200.000','')],['5 usuarios','WhatsApp, Instagram, Facebook y correo','3 agentes de IA','3 integraciones'],hot=True,tag='RECOMENDADO')+
-  plan_card('Pro','Operación completa con campañas.',[('Mensualidad','$4.000.000','/ mes'),('Implementación','$5.000.000','')],['10 usuarios','Todos los canales + campañas','6 agentes de IA','5 integraciones']),
-  'Permanencia de 12 meses. Los mensajes de WhatsApp (Meta) los paga el negocio. Adicionales: usuario $70.000/mes · agente de IA $450.000/mes · integración $600.000 + $80.000/mes · capacitación presencial $300.000.')
+  plan_card('Inicial','Para empezar a ordenar la atención.',[('Mensualidad','$1.300.000','/ mes'),('Implementación','$1.800.000','')],['3 usuarios','1 canal a elegir: WhatsApp o Instagram','1 agente de IA','Sin integraciones incluidas'])+
+  plan_card('Equipo','Para equipos que atienden varios canales.',[('Mensualidad','$2.500.000','/ mes'),('Implementación','$3.200.000','')],['5 usuarios','2 canales a elegir: WhatsApp, Instagram, Facebook o TikTok','2 agentes de IA','2 integraciones'],hot=True,tag='RECOMENDADO')+
+  plan_card('Pro','Operación completa con campañas.',[('Mensualidad','$4.000.000','/ mes'),('Implementación','$5.000.000','')],['10 usuarios','Hasta 5 canales + campañas publicitarias','3 agentes de IA','3 integraciones']),
+  'Permanencia de 6 meses en Inicial y Equipo, y de 12 meses en Pro. Diagnóstico del cliente incluido. Los mensajes de WhatsApp (Meta) los paga el negocio. Adicionales: usuario $100.000/mes · agente de IA $450.000/mes · integración $600.000 + $80.000/mes · capacitación presencial $300.000.')
 B_+=faq([
   ('¿Puedo seguir usando mi número de WhatsApp?','Sí. Conectamos tu número de WhatsApp Business a la bandeja para que todo tu equipo atienda desde ahí.'),
   ('¿Quién paga los mensajes de WhatsApp?','Los cobros de Meta por conversación los paga el negocio directamente.'),

@@ -115,6 +115,14 @@ _sc.append('#hdr{z-index:5000!important;background:rgba(8,16,32,.94)!important;b
 SCOPED='<style id="nodulo-header">'+'\n'.join(_sc).replace('.nnav{','.nnav{')+'</style>'
 LINKMAP=[('href="linea-agentes-ia.html#arma"','href="agentes-ia.html"'),('href="linea-agentes-ia.html"','href="agentes-ia.html"'),('href="linea-web.html"','href="paginas-web.html"'),('href="linea-crm.html"','href="nodulo-conversa.html"'),('href="oficina.html"','href="oficina-virtual-3d.html"'),('href="index.html#recursos"','href="faq.html"'),('href="index.html#diagnostico"','href="index.html#cta"')]
 
+PERM_OLD='La permanencia mínima es de 12 meses en Nódulo Conversa, y de 6 meses en Nódulo Agentes y en la mensualidad de Presencia digital, contados desde la salida en vivo.'
+PERM_NEW='La permanencia mínima en Nódulo Conversa es de 6 meses en los planes Inicial y Equipo y de 12 meses en el plan Pro; en Nódulo Agentes y en la mensualidad de Presencia digital es de 6 meses. Se cuenta desde la salida en vivo.'
+FAQ_OLD='Sí: 12 meses en Nódulo Conversa, y 6 meses en Nódulo Agentes y en la mensualidad de Presencia digital, contados desde la salida en vivo.'
+FAQ_NEW='Sí: en Nódulo Conversa son 6 meses en Inicial y Equipo y 12 meses en Pro, y 6 meses en Nódulo Agentes y en la mensualidad de Presencia digital, contados desde la salida en vivo.'
+PLAN_OLD='Planes: Inicial $1.300.000/mes (implementación $1.800.000), Equipo $2.500.000/mes (implementación $3.200.000) y Pro $4.000.000/mes (implementación $5.000.000).'
+PLAN_NEW='Planes: Inicial $1.300.000/mes (implementación $1.800.000; 1 canal a elegir entre WhatsApp e Instagram, 1 agente de IA, sin integraciones incluidas, que se agregan como adicional), Equipo $2.500.000/mes (implementación $3.200.000; 2 canales a elegir entre WhatsApp, Instagram, Facebook o TikTok, 2 agentes de IA y 2 integraciones) y Pro $4.000.000/mes (implementación $5.000.000; hasta 5 canales + campañas publicitarias, 3 agentes de IA y 3 integraciones). Todos incluyen diagnóstico del cliente. Usuario adicional $100.000/mes.'
+def conv_txt(s):
+    return s.replace(PERM_OLD,PERM_NEW).replace(FAQ_OLD,FAQ_NEW).replace(PLAN_OLD,PLAN_NEW)
 def foco28(s,dst):
     """Foco v0.5: oculta Tienda virtual y Dashboard (no se borran del v0.28) y unifica Presencia digital."""
     import re
@@ -127,6 +135,14 @@ def foco28(s,dst):
         s=s.replace('Más páginas o productos','Más páginas o secciones')
         s=s.replace('<a class="btn pri" href="#diagnostico">Quiero esta</a></div>\n  </div>\n\n  <div class="pro">','<a class="btn pri" href="#diagnostico">Quiero esta</a></div>\n  </div>\n  <p class="pw-link"><a href="paginas-web.html#portafolio">Mira el portafolio de webs que hemos hecho →</a></p>\n\n  <div class="pro">',1)
         s=s.replace('</head>','<style>#p-web .cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto}@media(max-width:640px){#p-web .cards{grid-template-columns:1fr}}.pw-link{text-align:center;margin:18px 0 0}.pw-link a{color:var(--c,#2F8FE0);font-weight:700;text-decoration:none}.pw-link a:hover{text-decoration:underline}</style>\n</head>',1)
+    s=conv_txt(s)
+    if dst=='precios.html':
+        import conversa_cmp as _cc
+        _a=s.index('<section class="pane" id="p-conv"'); _b=s.index('</section>',_a)
+        _head=s[_a:s.index('<div class="cards">',_a)].replace('Una sola bandeja para WhatsApp, redes y correo, con CRM y agentes de IA que atienden las 24 horas.','Una sola bandeja para WhatsApp y redes sociales, con agentes de IA que atienden las 24 horas.')
+        s=s[:_a]+_head+_cc.cards_and_extras()+'\n  '+_cc.comparison()+'\n'+s[_b:]
+        s=s.replace('</head>',_cc.CSS+'</head>',1)
+        _k=s.rindex('</body>'); s=s[:_k]+_cc.JS+s[_k:]
     for a,b in [('landing pages, webs, tiendas virtuales y dashboards','páginas webs para emprendedores y empresas (landing page y web corporativa)'),
                 ('Webs, tiendas virtuales y dashboards','Landing page y web corporativa'),
                 ('Presencia digital y dashboards','Páginas webs para emprendedores y empresas'),
