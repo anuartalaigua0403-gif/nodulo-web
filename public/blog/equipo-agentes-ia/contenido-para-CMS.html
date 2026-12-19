@@ -1,0 +1,155 @@
+<!-- NOD-INS-002 · Pegar dentro del editor HTML/bloque personalizado del CMS. Estilos mínimos en estilos-articulo.css -->
+<h1>Cómo crear un equipo de agentes de IA que trabaje coordinadamente</h1>
+<article>
+<p class="meta">Por Anuar F. Talaigua Almanza, CEO de Nódulo · 16 de diciembre de 2026 · Lectura de unos 9 min</p>
+<figure class="fig"><img src="imagenes/01_hero_equipo-agentes-ia_1600x900.webp" alt="Un coordinador central conectado con cuatro roles: consulta, ejecución, verificador y persona responsable" width="1600" height="900"></figure>
+<p>Nadie contrata a una sola persona para vender, facturar, atender reclamos y revisar contratos. Aun así, es fácil caer en el mismo error con la inteligencia artificial: pedirle a un único agente que haga de todo, con acceso a todo. Cuando los procesos crecen, la alternativa es repartir el trabajo entre varios agentes, cada uno con un rol claro, y que alguien (o algo) coordine el conjunto.</p>
+<p>Pero un equipo de agentes de IA no es mejor por ser equipo. Puede resolver tareas que un agente solo no alcanza, y también puede costar más, fallar de formas nuevas y volverse difícil de controlar. Este artículo te explica qué es, cuándo conviene, qué roles incluir, cómo se coordinan y cómo diseñar el tuyo sin perder el control. Al final encontrarás un blueprint gratuito para hacerlo en papel antes de construir nada.</p>
+<div class="takeaways">
+<h2 id="en-pocas-palabras">En pocas palabras</h2>
+<ul>
+<li>Un equipo de agentes de IA (o sistema multiagente) es un conjunto de agentes que colaboran, normalmente con un coordinador que reparte tareas y reúne resultados.</li>
+<li>Conviene cuando el trabajo se puede dividir en partes independientes, es demasiado grande para un solo contexto o exige muchas herramientas distintas. Si no, un solo agente o una automatización simple suele ser mejor.</li>
+<li>Cada agente necesita un objetivo, un formato de entrega, herramientas permitidas y límites claros. La mayoría de los fallos vienen de instrucciones vagas.</li>
+<li>La persona responsable no sobra: el diseño debe incluir puntos de aprobación antes de acciones sensibles.</li>
+</ul>
+</div>
+<h2 id="qué-es-un-equipo-de-agentes-de-ia">¿Qué es un equipo de agentes de IA?</h2>
+<p><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic</a> define un sistema multiagente como varios agentes, entendidos como modelos de lenguaje que usan herramientas en un ciclo, trabajando juntos. En su función de investigación, por ejemplo, un agente líder planifica el trabajo, crea otros agentes que buscan información en paralelo y luego reúne lo que encontraron.</p>
+<p>Dicho en términos de empresa: en lugar de un empleado digital que lo hace todo, tienes un pequeño equipo donde cada miembro tiene una tarea acotada y alguien coordina. Si todavía no tienes claro qué es un agente, empieza por nuestra <a href="https://somosnodulo.com/blog/agentes-ia-empresas">guía sobre agentes de IA para empresas</a>.</p>
+<h2 id="cuándo-sí-conviene-y-cuándo-no">¿Cuándo sí conviene, y cuándo no?</h2>
+<p>La tentación es pensar que más agentes significa más inteligencia. La evidencia publicada apunta a algo más matizado. Según Anthropic, los sistemas multiagente rinden bien en tareas que se pueden paralelizar mucho, que manejan más información de la que cabe en un solo contexto o que requieren interactuar con muchas herramientas. También advierte que encajan mal cuando todos los agentes necesitan compartir el mismo contexto o cuando hay muchas dependencias entre ellos.</p>
+<p>Hay además un costo. Anthropic informa que, en su sistema de investigación, un agente consume en torno a cuatro veces más recursos que un chat, y un sistema multiagente en torno a quince veces más. Es una medición de su caso, no una regla general, pero deja una lección útil: el valor de la tarea debe justificar el gasto.</p>
+<p>Su guía <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> lo resume en una regla práctica: empieza por la solución más simple y añade complejidad solo cuando mejora de forma demostrable el resultado. Para una pyme, eso suele significar este orden:</p>
+<ol type="1">
+<li>Una automatización con reglas fijas, si el proceso es estable.</li>
+<li>Un agente con herramientas limitadas, si hay interpretación y varios pasos.</li>
+<li>Un equipo de agentes, solo si lo anterior se queda corto por volumen, variedad o especialización.</li>
+</ol>
+<h2 id="los-roles-de-un-equipo-de-agentes">Los roles de un equipo de agentes</h2>
+<p>No existe una lista oficial de roles. Lo que sigue es un modelo práctico, inspirado en el patrón de coordinador y trabajadores que describe Anthropic y adaptado a procesos de empresa.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Rol</th>
+<th>Qué hace</th>
+<th>Qué no debería hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coordinador</td>
+<td>Recibe la solicitud, la divide en tareas, las asigna y reúne los resultados</td>
+<td>Ejecutar las tareas especializadas él mismo ni aprobar acciones sensibles</td>
+</tr>
+<tr class="even">
+<td>Especialista de consulta</td>
+<td>Busca, lee y resume información autorizada (catálogo, historial, documentos)</td>
+<td>Modificar datos ni contactar al cliente</td>
+</tr>
+<tr class="odd">
+<td>Especialista de ejecución</td>
+<td>Usa una herramienta concreta: crear un registro, preparar un borrador, agendar</td>
+<td>Salirse de sus permisos ni improvisar acciones nuevas</td>
+</tr>
+<tr class="even">
+<td>Verificador</td>
+<td>Revisa que el resultado cumpla las reglas, el formato y los datos</td>
+<td>Corregir en silencio: debe reportar, no ocultar</td>
+</tr>
+<tr class="odd">
+<td>Persona responsable</td>
+<td>Aprueba compromisos, excepciones, pagos o mensajes sensibles y puede detener el proceso</td>
+<td>Delegar la decisión final a otro agente</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img src="imagenes/02_blueprint-equipo-minimo_1600x900.webp" alt="Diagrama de un equipo mínimo de agentes: solicitud, coordinador, consulta y ejecución en paralelo, verificador y aprobación de una persona" width="1600" height="900" loading="lazy"><figcaption>Blueprint de un equipo mínimo de agentes con aprobación humana y contrato en cada entrega.</figcaption></figure>
+<h2 id="cómo-se-coordinan-cinco-patrones">Cómo se coordinan: cinco patrones</h2>
+<p>Anthropic describe cinco patrones de diseño que sirven como piezas para armar equipos. Los nombres son suyos; la explicación, en lenguaje de negocio:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Patrón</th>
+<th>Cómo funciona</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Encadenado</td>
+<td>Los pasos se hacen en orden, y cada uno revisa al anterior</td>
+<td>Tareas que se dividen en pasos fijos</td>
+</tr>
+<tr class="even">
+<td>Enrutador</td>
+<td>Un primer paso clasifica la solicitud y la envía al especialista adecuado</td>
+<td>Categorías distintas que se manejan mejor por separado</td>
+</tr>
+<tr class="odd">
+<td>Paralelo</td>
+<td>Varias tareas se hacen a la vez y luego se combinan</td>
+<td>Cuando importa la velocidad o necesitas varias miradas</td>
+</tr>
+<tr class="even">
+<td>Coordinador y trabajadores</td>
+<td>Un agente central decide las subtareas sobre la marcha, las delega y consolida</td>
+<td>Tareas cuyas partes no se pueden prever de antemano</td>
+</tr>
+<tr class="odd">
+<td>Evaluador y optimizador</td>
+<td>Un agente produce y otro critica, en ciclos</td>
+<td>Cuando hay criterios claros de calidad y iterar mejora el resultado</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig"><img src="imagenes/03_cinco-patrones-coordinacion_1600x900.webp" alt="Cinco patrones de coordinación de agentes: encadenado, enrutador, paralelo, coordinador y trabajadores, evaluador y optimizador" width="1600" height="900" loading="lazy"><figcaption>Los cinco patrones descritos por Anthropic, explicados en lenguaje de negocio.</figcaption></figure>
+<p>Para empezar en una pyme, suele bastar con combinar solo dos: un enrutador al inicio y un verificador al final. Es una recomendación de diseño nuestra, no un dato medido.</p>
+<h2 id="cómo-diseñar-tu-equipo-paso-a-paso">Cómo diseñar tu equipo, paso a paso</h2>
+<div class="callout">
+<ol type="1">
+<li><strong>Define el resultado, no la herramienta.</strong> Por ejemplo: «cada solicitud de cotización recibe una propuesta revisada en el mismo día hábil». Si no puedes medirlo, aún no estás listo.</li>
+<li><strong>Divide el proceso en tareas pequeñas.</strong> Escribe cada paso como lo haría una persona. Marca cuáles son de consulta, cuáles de ejecución y cuáles de decisión.</li>
+<li><strong>Asigna un rol por tarea, con límites.</strong> Cada agente debe tener un solo trabajo principal. Si dos agentes pueden hacer lo mismo, uno sobra o se estorbarán.</li>
+<li><strong>Escribe el contrato de cada entrega.</strong> Según Anthropic, cada subagente necesita un objetivo, un formato de salida, indicaciones sobre qué herramientas y fuentes usar y límites claros de la tarea. Cuando las instrucciones eran vagas, sus agentes malinterpretaban la tarea o duplicaban trabajo.</li>
+<li><strong>Da permisos mínimos.</strong> Cada agente accede solo a lo que necesita, con las herramientas que necesita.</li>
+<li><strong>Pon puntos de aprobación humana.</strong> Antes de enviar una cotización, dar un descuento, cambiar un dato crítico o hacer un pago, el proceso debe detenerse y pedir confirmación.</li>
+<li><strong>Prueba con pocos casos y mide.</strong> Anthropic empezó a evaluar su sistema con unas 20 consultas. Haz lo mismo: pocos casos reales, criterios claros y revisión humana de los resultados.</li>
+</ol>
+</div>
+<h2 id="ejemplo-ilustrativo-cotizaciones-en-una-distribuidora">Ejemplo ilustrativo: cotizaciones en una distribuidora</h2>
+<p><span class="chip">Ejemplo hipotético</span> Escenario ilustrativo, no un caso real ni una promesa de resultado.</p>
+<p>Imagina una distribuidora que recibe solicitudes de cotización por correo y por WhatsApp. Un equipo mínimo podría verse así:</p>
+<ol type="1">
+<li><strong>Coordinador:</strong> lee la solicitud, identifica qué productos pide y reparte el trabajo.</li>
+<li><strong>Especialista de consulta:</strong> revisa el catálogo autorizado y la lista de precios vigente.</li>
+<li><strong>Especialista de ejecución:</strong> prepara el borrador de cotización en el formato de la empresa.</li>
+<li><strong>Verificador:</strong> comprueba que los precios, cantidades y condiciones coincidan con las reglas.</li>
+<li><strong>Persona responsable:</strong> revisa y aprueba antes de que la cotización salga al cliente, especialmente si hay descuentos o condiciones especiales.</li>
+</ol>
+<p>Fíjate en lo que el equipo no hace: no decide descuentos, no envía nada sin aprobación y no toca datos fuera de su alcance.</p>
+<h2 id="errores-frecuentes-al-armar-equipos-de-agentes">Errores frecuentes al armar equipos de agentes</h2>
+<ul>
+<li><strong>Agentes que se pisan.</strong> Roles superpuestos generan trabajo duplicado. Anthropic observó casos así cuando las tareas se delegaban de forma vaga.</li>
+<li><strong>Demasiados agentes para tareas simples.</strong> En sus pruebas, el equipo llegó a crear decenas de subagentes para consultas sencillas hasta que ajustaron las instrucciones.</li>
+<li><strong>Sin criterio de calidad.</strong> Si nadie define qué es un buen resultado, el verificador no tiene nada que verificar.</li>
+<li><strong>Errores que se acumulan.</strong> Un error pequeño al inicio puede arrastrarse por toda la cadena. Por eso conviene validar entre pasos, no solo al final.</li>
+<li><strong>Sin registro.</strong> Si no queda constancia de qué hizo cada agente, no puedes auditar ni mejorar.</li>
+<li><strong>Autonomía sin freno.</strong> Los límites (de pasos, de gasto, de permisos) deben estar definidos antes de encender el equipo.</li>
+</ul>
+<h2 id="riesgos-límites-y-datos-personales">Riesgos, límites y datos personales</h2>
+<p>Un equipo de agentes multiplica los puntos donde algo puede salir mal: más permisos, más integraciones, más decisiones intermedias. Anthropic señala que, además, los sistemas autónomos aumentan costos y el riesgo de que los errores se acumulen, y recomienda pruebas amplias en entornos controlados y límites de operación.</p>
+<p>Si tu equipo va a tratar datos de clientes, recuerda que en Colombia existe un régimen de protección de datos personales. Antes de automatizar procesos con datos personales, consulta con un abogado de confianza.</p>
+<h2 id="cómo-empezar-esta-semana">Cómo empezar esta semana</h2>
+<p>Elige un solo proceso con volumen, reglas claras y bajo riesgo. Dibuja en papel el equipo mínimo: un coordinador, un especialista, un verificador y la persona que aprueba. Completa la ficha de cada rol y el contrato de tareas con el blueprint que sigue. Solo cuando ese papel funcione tiene sentido construirlo.</p>
+<aside class="cta" id="recurso"><img src="imagenes/05_blueprint-portada_1200x800.webp" alt="Portada del Blueprint de roles para tu equipo de agentes de IA con dos páginas de plantillas" width="1200" height="800" loading="lazy"><div><div class="k">Recurso gratuito</div><h2>Blueprint de roles para tu equipo de agentes de IA</h2><p>Plantillas para definir los roles, el contrato de tareas entre agentes y los puntos de aprobación humana antes de construir nada. Incluye una lista de revisión previa al lanzamiento.</p><a class="btn" href="descargas/Blueprint_Roles_Equipo_Agentes_IA_Nodulo.pdf" download>Descargar el blueprint (PDF)</a><small>Descarga directa, sin formulario. PDF de 5 páginas.</small></div></aside>
+<h2 id="conclusión">Conclusión</h2>
+<p>Un equipo de agentes de IA es una forma de organizar el trabajo, no un atajo para tener más inteligencia. Funciona cuando las tareas se pueden repartir, los roles son claros, cada entrega está definida y una persona conserva la decisión final. Si dudas entre un agente, un equipo o una automatización, empieza por lo más simple y escala solo con evidencia.</p>
+<h2 id="transparencia">Transparencia</h2>
+<p>En Nódulo diseñamos agentes de IA y automatizaciones para empresas. Por eso este artículo también te dice cuándo no necesitas un equipo de agentes: preferimos que elijas la solución más simple que funcione.</p>
+<aside class="cta2" id="trabaja-con-nodulo"><h2>¿Quieres diseñar tu primer equipo de agentes con acompañamiento?</h2><p>En Nódulo diseñamos agentes de IA y automatizaciones a la medida de tu operación, con permisos claros y aprobación humana. Cuéntanos qué proceso quieres mejorar y revisamos juntos si necesitas un agente, un equipo o algo más simple.</p><a class="btn" href="https://wa.me/573011288232">Hablar con Nódulo</a></aside>
+
+<h2>Preguntas frecuentes</h2><h3>¿Cuántos agentes necesita un equipo?</h3><p>No hay un número correcto. Un equipo mínimo útil suele tener un coordinador, un especialista y un verificador, más una persona que aprueba. Añade agentes solo si una tarea concreta lo justifica.</p><h3>¿Un equipo de agentes reemplaza a mi equipo humano?</h3><p>No es el planteamiento correcto. Los agentes toman tareas repetitivas o de preparación; las decisiones, excepciones y la relación con clientes siguen necesitando criterio humano.</p><h3>¿Es más caro que un solo agente?</h3><p>Normalmente sí. Anthropic informó que su sistema multiagente consumía muchos más recursos que un agente solo. Por eso conviene reservarlo para tareas de suficiente valor.</p><h3>¿Puedo armarlo sin programar?</h3><p>Hay plataformas de bajo código para flujos y agentes sencillos. Para coordinar varios agentes con permisos y trazabilidad suele hacer falta apoyo técnico. En un próximo artículo comparamos las plataformas de automatización.</p><h3>¿Cómo sé si ya necesito uno?</h3><p>Si un solo agente se queda corto por volumen, variedad de tareas o porque necesita demasiadas herramientas a la vez, es una señal. Si no, no lo necesitas todavía.</p>
+<h2>Artículos relacionados</h2><ul class="rel"><li><a href="https://somosnodulo.com/blog/agentes-ia-empresas">Agentes de IA para empresas: qué son, cómo funcionan y qué tareas pueden realizar</a></li><li><a href="https://somosnodulo.com/blog/copilotos-asistentes-agentes-ia">Copilotos, asistentes y agentes de IA: diferencias y cuál necesita tu negocio</a></li><li><a href="https://somosnodulo.com/blog/implementar-ia-empresa">Cómo implementar inteligencia artificial en una empresa: guía paso a paso</a></li><li><a href="https://somosnodulo.com/blog/ia-privacidad-seguridad-gobernanza">IA en empresas: privacidad, seguridad y gobernanza antes de automatizar</a></li></ul>
+<h2>Fuentes</h2><ul class="src"><li>Anthropic, «How we built our multi-agent research system»: <a href="https://www.anthropic.com/engineering/multi-agent-research-system" rel="noopener">https://www.anthropic.com/engineering/multi-agent-research-system</a></li><li>Anthropic, «Building effective agents»: <a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">https://www.anthropic.com/research/building-effective-agents</a></li></ul>
+</article>

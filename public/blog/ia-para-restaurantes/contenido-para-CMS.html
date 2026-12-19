@@ -1,0 +1,120 @@
+<!-- NOD-INS-013 · Pegar dentro del editor HTML/bloque personalizado del CMS. Estilos mínimos en estilos-articulo.css -->
+<h1>IA para restaurantes: dónde ayuda, qué revisar y cómo empezar</h1>
+<article>
+<p class="meta">Por Anuar F. Talaigua Almanza, CEO de Nódulo · 16 de diciembre de 2026 · Lectura de unos 11 min</p>
+<figure class="fig"><img src="imagenes/01_hero_ia-restaurantes_1600x900.webp" alt="Mesa de restaurante vista desde arriba con un teléfono, una libreta y una lista de verificación que representan tareas de apoyo con IA" width="1600" height="900"></figure>
+<p>Un sábado a las ocho de la noche, el restaurante está lleno, el teléfono suena para reservas, alguien deja una reseña molesta en Google y en la cocina se acabó un ingrediente que nadie había contado. Ninguna de esas tareas se resuelve con IA en la estufa; varias sí se alivian con IA <strong>en el escritorio</strong>: responder reservas frecuentes, preparar borradores de respuestas a reseñas, ordenar datos de inventario, escribir descripciones del menú.</p>
+<p>Esta guía explica dónde puede ayudar la inteligencia artificial en un restaurante, dónde no debe usarse sin supervisión, qué revisar en Colombia (datos personales, mensajes a clientes y facturación) y cómo empezar con un plan de 30 días. Al final puedes descargar un checklist gratuito en PDF con diagnóstico, plantillas, prompts y plan de implementación.</p>
+<div class="takeaways">
+<h2 id="en-pocas-palabras">En pocas palabras</h2>
+<ul>
+<li>La IA ayuda sobre todo en tareas de apoyo: atención de preguntas frecuentes, reseñas, marketing, reportes y análisis de inventario. No sustituye al criterio del equipo ni a la cocina.</li>
+<li>Empieza por una sola tarea repetitiva y fácil de revisar (por ejemplo, reservas por WhatsApp).</li>
+<li>Nunca delegues en la IA información de alérgenos, higiene o seguridad alimentaria: la confirma una persona con conocimiento.</li>
+<li>Cuida los datos de tus clientes: define qué guardas, para qué y quién accede (Ley 1581 de 2012).</li>
+<li>Mide antes y después con tus propios números; no asumas ahorros.</li>
+</ul>
+</div>
+<figure class="fig"><img src="imagenes/02_donde-ayuda-la-ia_1600x700.webp" alt="Siete áreas de un restaurante donde puede apoyar la IA: reservas, reseñas, menú, marketing, inventario, turnos y reportes" width="1600" height="700" loading="lazy"><figcaption>Dónde puede apoyar la IA, siempre con revisión humana.</figcaption></figure>
+<h2 id="dónde-puede-ayudar-la-ia-en-un-restaurante">Dónde puede ayudar la IA en un restaurante</h2>
+<p>La encuesta «State of AI in Restaurants» de Deloitte (375 líderes de restaurantes en 11 países, realizada en el cuarto trimestre de 2024, con más de la mitad de quick service) encontró que la experiencia del cliente fue la primera ola de adopción, seguida de la gestión de inventario (pronósticos y reducción de desperdicio), y que los mayores obstáculos eran identificar casos de uso con valor y manejar riesgos como el uso de datos de clientes. Es un estudio global, no colombiano, pero ordena bien las prioridades.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Área</th>
+<th>Tarea donde puede apoyar</th>
+<th>Límite o riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atención y reservas</td>
+<td>Responder preguntas frecuentes (horarios, ubicación, menú) y recoger datos de una reserva</td>
+<td>Una persona confirma la reserva y maneja casos especiales</td>
+</tr>
+<tr class="even">
+<td>Reseñas en línea</td>
+<td>Redactar borradores de respuesta</td>
+<td>La respuesta final la revisa y publica una persona</td>
+</tr>
+<tr class="odd">
+<td>Menú y contenido</td>
+<td>Descripciones, ideas de publicaciones, traducciones</td>
+<td>Alérgenos, ingredientes y precios los confirma la cocina y la administración</td>
+</tr>
+<tr class="even">
+<td>Marketing</td>
+<td>Calendario de contenido, textos de promociones</td>
+<td>No prometer lo que no se puede cumplir; revisar la normativa de mensajes</td>
+</tr>
+<tr class="odd">
+<td>Inventario y mermas</td>
+<td>Analizar tus propios datos para detectar patrones</td>
+<td>Los pronósticos son hipótesis; verifica con el conteo físico</td>
+</tr>
+<tr class="even">
+<td>Turnos y personal</td>
+<td>Organizar borradores de turnos y comunicados</td>
+<td>No decide sobre personas; revisa la normativa laboral con un asesor</td>
+</tr>
+<tr class="odd">
+<td>Reportes</td>
+<td>Resumir ventas y costos para la gerencia</td>
+<td>Las cifras se verifican contra el sistema contable</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reservas-y-preguntas-frecuentes-por-whatsapp">Reservas y preguntas frecuentes por WhatsApp</h2>
+<p>La app WhatsApp Business está pensada, según Meta, para pequeños negocios: perfil de empresa, herramientas para mostrar productos y precios, y saludos y mensajes de ausencia. Para un restaurante, un buen punto de partida es dejar listas las respuestas a las diez preguntas más frecuentes (horario, ubicación, parqueadero, menú, reservas, grupos, eventos) y definir cuándo pasa la conversación a una persona.</p>
+<p>Si más adelante quieres automatizar más (confirmaciones, recordatorios), revisa primero las reglas de la plataforma y el consentimiento del cliente en la guía de <a href="https://somosnodulo.com/blog/whatsapp-automatizacion-empresas">automatización de WhatsApp para empresas</a>.</p>
+<p><span class="chip">Ejemplo hipotético</span> Escenario ilustrativo, no un caso real ni una promesa de resultado.</p>
+<p>Un restaurante de doce mesas recibe reservas por WhatsApp. El mensaje de bienvenida pide cuatro datos: fecha, hora, número de personas y un nombre. Un paso de IA organiza la solicitud en una fila de una hoja de cálculo; el administrador la confirma o propone otra hora. Si el cliente menciona una alergia, una celebración o un grupo grande, el sistema marca la reserva como «requiere atención» y una persona responde. El cliente sabe que habla con el restaurante, no con una máquina «humana».</p>
+<h2 id="reseñas-la-ia-redacta-tú-decides">Reseñas: la IA redacta, tú decides</h2>
+<p>Google recomienda responder las reseñas con un tono personal: dirigirte al cliente por su nombre, reconocer lo que dijo, ser honesto si hubo un error sin asumir lo que no depende de ti, explicar qué puedes y qué no puedes hacer, y no compartir información privada ni hacer ataques personales. Google también prohíbe ofrecer incentivos (descuentos o productos gratis) a cambio de reseñas o de eliminarlas.</p>
+<p>Un buen uso de la IA es preparar un primer borrador a partir de la reseña y de los hechos que tú le das; luego la persona responsable lo ajusta y lo publica. El PDF incluye un prompt para esto.</p>
+<h2 id="menú-marketing-y-contenido">Menú, marketing y contenido</h2>
+<p>La IA es útil para descripciones de platos, ideas de publicaciones y calendarios de contenido. Dos reglas básicas: dale solo información verificada (ingredientes, tamaños, precios) y revisa el texto antes de publicar. Para más técnica, consulta la guía de <a href="https://somosnodulo.com/blog/prompts-profesionales-empresas">prompts profesionales</a>.</p>
+<p><strong>Alérgenos y seguridad alimentaria: no.</strong> Una descripción de menú redactada por IA puede omitir o inventar un ingrediente. La información de alérgenos la define y la confirma el equipo de cocina, y la IA nunca debe ser la fuente.</p>
+<h2 id="inventario-mermas-y-compras">Inventario, mermas y compras</h2>
+<p>Aquí la IA puede ayudar a leer tus propios datos: qué productos rotan más, qué días sobra producto, qué se pide demasiado. Empieza con una hoja de cálculo ordenada (producto, cantidad comprada, consumo, merma). Pídele a la herramienta que busque patrones y trate sus conclusiones como hipótesis que luego verificas con el conteo físico y con quien compra. Deloitte describe el pronóstico de demanda como un caso de uso frecuente en inventario, pero sus datos dependen de que los tuyos estén limpios y completos.</p>
+<h2 id="qué-revisar-en-colombia">Qué revisar en Colombia</h2>
+<ul>
+<li><strong>Datos personales de clientes (Ley 1581 de 2012).</strong> Si guardas nombres, teléfonos o preferencias para reservas o promociones, necesitas una política de tratamiento y la autorización del titular. Consulta con un abogado cómo documentarlo.</li>
+<li><strong>Mensajes comerciales y de cobro (Ley 2300 de 2023).</strong> Antes de enviar promociones o recordatorios automáticos, revisa con un abogado qué horarios y frecuencias aplican a tu caso.</li>
+<li><strong>Facturación electrónica y punto de venta.</strong> La DIAN describe el documento equivalente electrónico POS como un documento que pueden expedir los obligados a facturar que opten por él y que debe validarse con la DIAN; el comprador debe estar identificado para ciertos beneficios. Tu contador debe confirmar qué aplica a tu restaurante y si tu sistema de punto de venta lo cumple.</li>
+<li><strong>Información entregada a herramientas de IA.</strong> No pegues datos personales de clientes o empleados, ni información financiera sensible, en una herramienta de IA sin revisar las condiciones del plan y la normativa.</li>
+</ul>
+<h2 id="plan-de-30-días-para-empezar">Plan de 30 días para empezar</h2>
+<ol type="1">
+<li><strong>Semana 1: diagnóstico.</strong> Anota dónde se va el tiempo del equipo y escoge una tarea repetitiva y de bajo riesgo.</li>
+<li><strong>Semana 2: preparar.</strong> Redacta las respuestas frecuentes, define qué datos no se comparten y quién revisa.</li>
+<li><strong>Semana 3: probar.</strong> Úsalo con casos reales y con datos permitidos, y anota errores.</li>
+<li><strong>Semana 4: decidir.</strong> Compara con tus números de antes (tiempo, errores, satisfacción) y decide si adoptas, ajustas o descartas.</li>
+</ol>
+<h2 id="cuándo-no-conviene">Cuándo no conviene</h2>
+<ul>
+<li><strong>Equipo sin tiempo para revisar</strong> lo que la IA produce.</li>
+<li><strong>Procesos sin ordenar:</strong> si el inventario no se registra, la IA no tiene qué analizar.</li>
+<li><strong>Información de seguridad alimentaria o alérgenos</strong> como único respaldo.</li>
+<li><strong>Decisiones laborales</strong> sin criterio humano y asesoría.</li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Automatizar la atención y desaparecer del chat.</strong> Debe haber una persona disponible.</li>
+<li><strong>Pegar datos de clientes sin reglas.</strong></li>
+<li><strong>Publicar respuestas a reseñas sin leerlas.</strong></li>
+<li><strong>Prometer resultados</strong> («más ventas», «menos mermas») sin medirlos.</li>
+<li><strong>Querer implementar todo a la vez.</strong></li>
+<li><strong>No dejar a nadie como responsable</strong> de la herramienta.</li>
+</ul>
+<aside class="cta" id="recurso"><img src="imagenes/05_checklist-portada_1200x800.webp" alt="Portada del checklist de IA para restaurantes con casillas de verificación y plantillas" width="1200" height="800" loading="lazy"><div><div class="k">Recurso gratuito</div><h2>Checklist de IA para restaurantes (PDF)</h2><p>Un diagnóstico de dónde se va el tiempo, una lista de verificación de datos y seguridad, plantillas de respuestas para reservas y reseñas, tres prompts con reglas de seguridad y un plan de implementación de 30 días.</p><a class="btn" href="descargas/Checklist_IA_Restaurantes_Nodulo.pdf" download>Descargar el checklist (PDF)</a><small>Descarga directa, sin formulario. PDF · para imprimir o usar en pantalla.</small></div></aside>
+<h2 id="conclusión">Conclusión</h2>
+<p>La IA en un restaurante es un apoyo de oficina: ordena, redacta y analiza, mientras las personas atienden, cocinan y deciden. Empieza por una tarea, mide con tus propios números y cuida los datos de tus clientes. Si quieres armar el stack básico de tu negocio, mira las <a href="https://somosnodulo.com/blog/herramientas-digitales-negocio">25 herramientas digitales para tu negocio</a>.</p>
+<h2 id="transparencia">Transparencia</h2>
+<p>En Nódulo diseñamos automatizaciones y agentes de IA para empresas, incluidos negocios de servicio al cliente. Este artículo es una guía general: no ofrece asesoría legal, tributaria ni sanitaria.</p>
+<aside class="cta2" id="trabaja-con-nodulo"><h2>¿Quieres automatizar la atención de tu restaurante sin perder el trato humano?</h2><p>En Nódulo diseñamos flujos de reservas, preguntas frecuentes y reportes con revisión humana y reglas claras de datos. Cuéntanos cómo trabajas hoy y lo revisamos juntos.</p><a class="btn" href="https://wa.me/573011288232">Hablar con Nódulo</a></aside>
+
+<h2>Preguntas frecuentes</h2><h3>¿Para qué sirve la IA en un restaurante?</h3><p>Principalmente para tareas de apoyo: responder preguntas frecuentes, preparar borradores de reseñas y contenido, resumir reportes y analizar datos de inventario, siempre con revisión humana.</p><h3>¿Puedo confiar en la IA para información de alérgenos?</h3><p>No. La información de alérgenos y seguridad alimentaria la define y la confirma el equipo de cocina; la IA puede omitir o inventar datos.</p><h3>¿Puedo responder las reseñas de Google con IA?</h3><p>Puedes usarla para preparar un borrador, pero una persona debe revisarlo y publicarlo. Google recomienda respuestas personalizadas y honestas.</p><h3>¿Qué debo revisar sobre datos de clientes en Colombia?</h3><p>La Ley 1581 de 2012: política de tratamiento, autorización del titular y seguridad. Consulta con un abogado cómo documentarlo.</p><h3>¿Cómo empiezo con poco riesgo?</h3><p>Elige una tarea repetitiva (por ejemplo, las preguntas frecuentes de WhatsApp), define quién revisa, pruébala con casos reales y compara con tus números de antes.</p>
+<h2>Artículos relacionados</h2><ul class="rel"><li><a href="https://somosnodulo.com/blog/whatsapp-automatizacion-empresas">Automatización de WhatsApp para empresas: guía y pack de plantillas</a></li><li><a href="https://somosnodulo.com/blog/herramientas-digitales-negocio">25 herramientas digitales para tu negocio, organizadas por tarea</a></li><li><a href="https://somosnodulo.com/blog/prompts-profesionales-empresas">Prompts profesionales para empresas: guía, plantilla y biblioteca por área</a></li><li><a href="https://somosnodulo.com/blog/ia-clinicas-consultorios">IA para clínicas y consultorios: checklist administrativo (sin consejo clínico)</a></li></ul>
+<h2>Fuentes</h2><ul class="src"><li>Deloitte, «How AI is revolutionizing restaurants» (State of AI in Restaurants Survey): <a href="https://www.deloitte.com/us/en/insights/industry/retail-distribution/ai-in-restaurants.html" rel="noopener">https://www.deloitte.com/us/en/insights/industry/retail-distribution/ai-in-restaurants.html</a></li><li>Google, «Tips to get more reviews» (Business Profile Help): <a href="https://support.google.com/business/answer/3474122?hl=en" rel="noopener">https://support.google.com/business/answer/3474122?hl=en</a></li><li>WhatsApp Business, app para pequeños negocios: <a href="https://whatsappbusiness.com/products/business-app/" rel="noopener">https://whatsappbusiness.com/products/business-app/</a></li><li>DIAN, Documento equivalente electrónico (POS): <a href="https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/documento-equivalente-electronico/" rel="noopener">https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/documento-equivalente-electronico/</a></li><li>Ley 2300 de 2023 (normograma DIAN): <a href="https://normograma.dian.gov.co/dian/compilacion/docs/ley_2300_2023.htm" rel="noopener">https://normograma.dian.gov.co/dian/compilacion/docs/ley_2300_2023.htm</a></li><li>Congreso de la República de Colombia, Ley 1581 de 2012 (referencia normativa; consulta con un abogado): <a href="http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html" rel="noopener">http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html</a></li></ul>
+</article>

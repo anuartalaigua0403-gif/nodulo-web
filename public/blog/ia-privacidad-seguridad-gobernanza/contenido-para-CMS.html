@@ -1,0 +1,123 @@
+<!-- NOD-INS-019 · Pegar dentro del editor HTML/bloque personalizado del CMS. Estilos mínimos en estilos-articulo.css -->
+<h1>IA en empresas: privacidad, seguridad y gobernanza antes de automatizar</h1>
+<article>
+<p class="meta">Por Anuar F. Talaigua Almanza, CEO de Nódulo · 16 de diciembre de 2026 · Lectura de unos 12 min</p>
+<figure class="fig"><img src="imagenes/01_hero_gobernanza-ia_1600x900.webp" alt="Escudo con candado junto a una lista de verificación y flechas de datos" width="1600" height="900"></figure>
+<p>Automatizar con IA suele empezar por lo divertido: probar un chatbot, resumir correos, conectar un agente a la agenda. Lo que casi nunca se pregunta a tiempo es <strong>qué datos entran, adónde van, quién responde si algo sale mal y qué puede hacer la IA sin que nadie la apruebe</strong>. Esa es la <strong>gobernanza de la IA</strong> en una empresa pequeña o mediana: no un comité, sino unas pocas reglas escritas, un inventario y responsables claros.</p>
+<p>Esta guía propone una ruta de cinco pasos, apoyada en fuentes públicas (el marco de gestión de riesgos de IA del NIST, la lista de riesgos de OWASP para aplicaciones con modelos de lenguaje y las normas de datos personales de Colombia). Al final puedes descargar gratis un checklist de gobernanza en PDF.</p>
+<div class="takeaways">
+<h2 id="en-pocas-palabras">En pocas palabras</h2>
+<ul>
+<li>Antes de automatizar, haz un <strong>inventario</strong>: qué herramientas de IA se usan, con qué datos y quién es responsable de cada una.</li>
+<li>Clasifica los datos en tres niveles (verde, amarillo, rojo) y escribe qué se puede y qué no se puede pegar en una herramienta de IA.</li>
+<li>En Colombia, los datos personales exigen autorización, finalidad clara y medidas de seguridad (Ley 1581 de 2012). La SIC ya publicó una circular sobre tratamiento de datos en sistemas de IA.</li>
+<li>En seguridad, los riesgos más repetidos son la <strong>inyección de instrucciones</strong> (prompt injection), la <strong>fuga de información sensible</strong> y dar <strong>demasiada autonomía</strong> al agente. Da permisos mínimos y exige aprobación humana en lo sensible.</li>
+<li>Define quién aprueba, cómo se registra lo que hace la IA y qué se hace si algo falla.</li>
+</ul>
+</div>
+<figure class="fig"><img src="imagenes/02_cinco-pasos_1600x700.webp" alt="Ruta de cinco pasos: inventario, clasificar datos, datos personales, seguridad y responsables" width="1600" height="700" loading="lazy"><figcaption>Cinco pasos para usar IA con orden.</figcaption></figure>
+<h2 id="por-qué-conviene-ordenar-esto-antes-de-automatizar">Por qué conviene ordenar esto antes de automatizar</h2>
+<p>Cuando la IA se usa «por fuera» (cada persona con su cuenta y sus propias reglas), la empresa pierde el control de tres cosas: <strong>qué información sale</strong>, <strong>qué decisiones se toman con ayuda de IA</strong> y <strong>quién responde</strong>. El marco de gestión de riesgos de IA del NIST (AI RMF 1.0) propone organizar el trabajo en cuatro funciones: gobernar, mapear, medir y gestionar. Según el propio NIST, estas acciones no son una lista de verificación ni necesariamente un orden de pasos; sirven como guía. Aquí las traducimos a un tamaño de empresa pequeña.</p>
+<h2 id="paso-1-inventario-de-usos-y-datos">Paso 1: Inventario de usos y datos</h2>
+<p>La función «gobernar» del NIST incluye tener mecanismos para inventariar los sistemas de IA, con recursos acordes al riesgo (subcategoría Govern 1.6). En la práctica, una hoja con estas columnas basta para empezar:</p>
+<ul>
+<li>Herramienta o agente, y para qué se usa.</li>
+<li>Quién la administra y quién la usa.</li>
+<li>Qué datos recibe (ver paso 2).</li>
+<li>Con qué sistemas está conectada (correo, agenda, WhatsApp, contabilidad).</li>
+<li>Qué puede <strong>hacer</strong> (solo leer, redactar, o también enviar, escribir o pagar).</li>
+<li>Fecha de la última revisión.</li>
+</ul>
+<p>Incluye lo que usan las personas por su cuenta. Preguntar sin regañar suele destapar más que prohibir.</p>
+<h2 id="paso-2-clasifica-los-datos-y-escribe-la-regla">Paso 2: Clasifica los datos (y escribe la regla)</h2>
+<p>Una clasificación simple, que es una propuesta editorial y no un estándar, funciona bien:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Nivel</th>
+<th>Ejemplos</th>
+<th>Regla sugerida</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Verde</td>
+<td>Textos públicos, plantillas, ideas, preguntas generales</td>
+<td>Se puede usar en herramientas aprobadas</td>
+</tr>
+<tr class="even">
+<td>Amarillo</td>
+<td>Datos de clientes o proveedores, contratos, cifras internas</td>
+<td>Solo en herramientas aprobadas, con el mínimo de datos y, si es posible, anonimizados</td>
+</tr>
+<tr class="odd">
+<td>Rojo</td>
+<td>Datos sensibles (salud, biométricos, de menores), claves, contraseñas, documentos de identidad, información reservada</td>
+<td>No se pega en herramientas de IA, salvo aprobación expresa y base legal revisada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lo importante es que la regla quede <strong>escrita, breve y conocida</strong> por el equipo. Para los datos personales, la Ley 1581 de 2012 define los datos sensibles como aquellos que afectan la intimidad del titular o cuyo uso indebido puede generar discriminación (por ejemplo, datos de salud, biométricos u origen racial), y restringe su tratamiento. Consulta con un abogado cómo aplica a tu caso.</p>
+<h2 id="paso-3-datos-personales-en-colombia">Paso 3: Datos personales en Colombia</h2>
+<p>Si tu empresa trata datos de personas (clientes, pacientes, empleados, contactos), la IA no cambia las reglas de base. Lo esencial:</p>
+<ul>
+<li><strong>Autorización y finalidad.</strong> El tratamiento requiere autorización previa del titular y debe tener una finalidad informada (Ley 1581 de 2012; Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015). Si una herramienta de IA va a procesar esos datos, la finalidad debe poder cubrirlo.</li>
+<li><strong>IA y datos personales.</strong> La Circular Externa 002 de 2024 de la Superintendencia de Industria y Comercio (SIC) plantea que el tratamiento de datos personales en sistemas de IA debe pasar pruebas de idoneidad, necesidad, razonabilidad y proporcionalidad, aplicar privacidad desde el diseño y por defecto, y poder demostrar el cumplimiento (responsabilidad demostrada).</li>
+<li><strong>Registro Nacional de Bases de Datos (RNBD).</strong> Según el Decreto 090 de 2018, deben registrar sus bases de datos las sociedades y entidades sin ánimo de lucro con activos totales superiores a 100.000 UVT y las personas jurídicas de naturaleza pública; el decreto excluye a las que cumplan los criterios de micro y pequeña empresa y a las personas naturales, que de todos modos deben cumplir las demás obligaciones de la Ley 1581. Verifica con tu contador o abogado si te aplica y cómo actualizar el registro.</li>
+<li><strong>Proveedores.</strong> Si una herramienta externa procesa datos de tus clientes, tu empresa sigue siendo responsable frente al titular. Revisa el contrato y las condiciones del proveedor.</li>
+</ul>
+<h2 id="paso-4-seguridad-según-los-riesgos-conocidos">Paso 4: Seguridad, según los riesgos conocidos</h2>
+<p>OWASP, una fundación de referencia en seguridad de aplicaciones, mantiene una lista de los diez riesgos principales de las aplicaciones con modelos de lenguaje. En su edición 2026, según la cobertura de CSO Online, los primeros puestos son la inyección de instrucciones, la divulgación de información sensible y la agencia excesiva. En lenguaje simple:</p>
+<ul>
+<li><strong>Inyección de instrucciones:</strong> un texto externo (un correo, una página, un documento) logra que el modelo ignore sus reglas. Si el agente lee correos y además puede enviar mensajes, esto importa.</li>
+<li><strong>Divulgación de información sensible:</strong> el sistema revela datos que no debía, por mala configuración o porque se le entregaron de más.</li>
+<li><strong>Agencia excesiva:</strong> el agente tiene más herramientas, permisos o autonomía de los necesarios.</li>
+</ul>
+<p>Las mitigaciones que recoge OWASP son sensatas para cualquier empresa:</p>
+<ol type="1">
+<li><strong>Limitar el rol y las capacidades</strong> del modelo en sus instrucciones.</li>
+<li><strong>Exigir aprobación humana</strong> para las operaciones más sensibles.</li>
+<li><strong>Dejar las credenciales y los cambios de estado en el código de la aplicación</strong>, no en el modelo, con permisos mínimos por operación.</li>
+<li><strong>Validar las salidas</strong> con reglas de la aplicación y revisar entradas y salidas.</li>
+<li><strong>Dar solo las herramientas necesarias</strong> y evitar funciones abiertas como ejecutar comandos o abrir cualquier enlace.</li>
+</ol>
+<p>A esto súmale lo básico de siempre: contraseñas únicas, doble factor, accesos por persona y no compartir claves por chat.</p>
+<h2 id="paso-5-responsables-registro-y-plan-si-algo-falla">Paso 5: Responsables, registro y plan si algo falla</h2>
+<ul>
+<li><strong>Responsable por uso.</strong> Cada herramienta o agente tiene una persona que responde por él.</li>
+<li><strong>Aprobación humana definida.</strong> Lista de acciones que la IA nunca ejecuta sola: enviar dinero, enviar mensajes masivos, borrar datos, responder reclamos, firmar o aceptar condiciones.</li>
+<li><strong>Registro.</strong> Guarda qué hizo el agente, con qué datos y quién lo aprobó, el tiempo que necesites y que permita la ley.</li>
+<li><strong>Plan de incidentes.</strong> La función «gobernar» del NIST contempla procesos de contingencia para fallas o incidentes en datos o sistemas de IA de terceros considerados de alto riesgo (Govern 6.2). Define quién avisa a quién, cómo se pausa el agente y cómo se comunica a los afectados.</li>
+<li><strong>Revisión periódica.</strong> Cada trimestre, revisa el inventario, los permisos y lo que cambió en las condiciones de los proveedores.</li>
+</ul>
+<h2 id="ejemplo-hipotético-una-distribuidora-que-quiere-conectar-todo">Ejemplo hipotético: una distribuidora que quiere «conectar todo»</h2>
+<p><span class="chip">Ejemplo hipotético</span> Una distribuidora mediana quiere que un agente lea los correos de pedidos, consulte la cartera y responda a los clientes. Antes de lanzar, hace el inventario: el agente tocaría correos (que pueden traer instrucciones ocultas), datos de clientes (amarillo) y cartera (amarillo). Decide que el agente <strong>lea y redacte borradores</strong>, pero que una persona <strong>apruebe cada envío</strong> y que <strong>no tenga acceso de escritura</strong> a la cartera. Define un responsable, un registro de acciones y una prueba mensual con correos de ejemplo que intentan «dar órdenes» al agente. Tarda más en lanzar, pero sabe qué puede pasar y quién responde.</p>
+<h2 id="cuándo-no-conviene-automatizar-todavía">Cuándo no conviene automatizar (todavía)</h2>
+<ul>
+<li><strong>Cuando no sabes qué datos entran</strong> al sistema.</li>
+<li><strong>Cuando no hay responsable</strong> ni persona que apruebe.</li>
+<li><strong>Cuando el proveedor no explica</strong> qué hace con tus datos ni cómo se borran.</li>
+<li><strong>Cuando el proceso está desordenado:</strong> primero ordénalo.</li>
+<li><strong>Cuando se trata de datos sensibles</strong> y no has revisado la base legal con un abogado.</li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Ignorar el uso «por fuera»:</strong> cada quien con su cuenta personal.</li>
+<li><strong>Pegar claves o datos de clientes</strong> en chats de IA.</li>
+<li><strong>Dar al agente permisos de administrador</strong> «para que funcione».</li>
+<li><strong>Confiar en que el proveedor «ya cumple»</strong> sin leer sus condiciones.</li>
+<li><strong>Publicar sin pruebas adversariales:</strong> nadie intentó engañar al agente antes del lanzamiento.</li>
+<li><strong>No tener plan de incidentes</strong> ni saber quién pausa el sistema.</li>
+<li><strong>Tratar la gobernanza como un papel</strong> y no como una práctica.</li>
+</ul>
+<aside class="cta" id="recurso"><img src="imagenes/05_checklist-portada_1200x800.webp" alt="Portada del checklist de gobernanza de IA con casillas y semáforo de datos" width="1200" height="800" loading="lazy"><div><div class="k">Recurso gratuito</div><h2>Checklist de gobernanza de IA para tu empresa (PDF)</h2><p>Inventario de usos, clasificación de datos, regla de uso para el equipo, preguntas al proveedor, controles de seguridad, aprobación humana, registro y plan de incidentes.</p><a class="btn" href="descargas/Checklist_Gobernanza_IA_Nodulo.pdf" download>Descargar el checklist (PDF)</a><small>Descarga directa, sin formulario. PDF · para imprimir o usar en pantalla.</small></div></aside>
+<h2 id="conclusión">Conclusión</h2>
+<p>La gobernanza de la IA no frena la automatización; evita que un error pequeño se vuelva grande. Con un inventario, una clasificación de datos, permisos mínimos, aprobación humana en lo sensible y un plan de incidentes, una empresa pequeña ya está más ordenada que la mayoría. Si vas a automatizar atención al cliente, también te sirve la guía de <a href="https://somosnodulo.com/blog/agentes-voz-ia-empresas">agentes de voz con IA</a>.</p>
+<h2 id="transparencia">Transparencia</h2>
+<p>En Nódulo diseñamos automatizaciones y agentes de IA para empresas, y el autor es el CEO de Nódulo. Este artículo es una guía general: no ofrece asesoría legal ni de seguridad certificada, y no sustituye a un abogado ni a un especialista. Las normas y los marcos se citan para orientar; verifica la versión vigente.</p>
+<aside class="cta2" id="trabaja-con-nodulo"><h2>¿Quieres automatizar con orden y sin perder el control de tus datos?</h2><p>En Nódulo diseñamos automatizaciones y agentes con permisos mínimos, aprobación humana y registro. Cuéntanos qué quieres automatizar y por dónde empezar.</p><a class="btn" href="https://wa.me/573011288232">Hablar con Nódulo</a></aside>
+
+<h2>Preguntas frecuentes</h2><h3>¿Qué es la gobernanza de la IA en una empresa?</h3><p>Es el conjunto de reglas, responsables y registros que define qué herramientas de IA se usan, con qué datos, quién las aprueba y qué se hace si algo falla.</p><h3>¿Puedo pegar datos de clientes en una herramienta de IA?</h3><p>Depende de la autorización que tengas, de la finalidad informada y de las condiciones del proveedor. Define una regla escrita por nivel de dato y consulta con un abogado los casos con datos personales o sensibles.</p><h3>¿Qué es la inyección de instrucciones?</h3><p>Es cuando un texto externo, como un correo o una página, logra que el modelo ignore sus reglas. Importa más si el agente puede enviar mensajes o actuar en tus sistemas.</p><h3>¿Mi empresa debe registrar sus bases de datos ante la SIC?</h3><p>El Decreto 090 de 2018 obliga a sociedades y entidades sin ánimo de lucro con activos totales superiores a 100.000 UVT, y excluye a las que cumplan los criterios de micro y pequeña empresa. Confirma tu caso con un contador o abogado.</p><h3>¿Por dónde empiezo?</h3><p>Haz un inventario de las herramientas de IA que se usan, clasifica los datos, define quién aprueba y limita los permisos de cualquier agente que pueda actuar en tus sistemas.</p>
+<h2>Artículos relacionados</h2><ul class="rel"><li><a href="https://somosnodulo.com/blog/agentes-voz-ia-empresas">Agentes de voz con IA: cuándo usarlos, cómo diseñarlos y cómo evaluarlos</a></li><li><a href="https://somosnodulo.com/blog/digitalizar-pyme-mapa">Digitalizar una pyme: mapa y plan de 90 días</a></li><li><a href="https://somosnodulo.com/blog/whatsapp-automatizacion-empresas">Automatización de WhatsApp para empresas: guía y pack de plantillas</a></li><li><a href="https://somosnodulo.com/blog/empresa-autonoma-ia">La empresa autónoma: mapa de madurez</a></li></ul>
+<h2>Fuentes</h2><ul class="src"><li>NIST, AI Risk Management Framework (AI RMF 1.0), el núcleo: gobernar, mapear, medir y gestionar: <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" rel="noopener">https://airc.nist.gov/airmf-resources/airmf/5-sec-core/</a></li><li>NIST AI 100-1, AI RMF 1.0 (documento completo): <a href="https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf" rel="noopener">https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf</a></li><li>CSO Online, «10 most critical LLM vulnerabilities» (sobre la lista OWASP 2026): <a href="https://www.csoonline.com/article/3698533/owasp-lists-10-most-critical-large-language-model-vulnerabilities.html" rel="noopener">https://www.csoonline.com/article/3698533/owasp-lists-10-most-critical-large-language-model-vulnerabilities.html</a></li><li>Decreto 090 de 2018 y Circular 003 de 2018 sobre el RNBD (Función Pública): <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=85039" rel="noopener">https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=85039</a></li><li>Decreto 1377 de 2013, arts. 7 y 8 (normograma DIAN; compilado en el Decreto 1074 de 2015): <a href="https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1377_2013.htm" rel="noopener">https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1377_2013.htm</a></li><li>Ley 1581 de 2012 (normograma DIAN; consulta con un abogado): <a href="https://normograma.dian.gov.co/dian/compilacion/docs/ley_1581_2012.htm" rel="noopener">https://normograma.dian.gov.co/dian/compilacion/docs/ley_1581_2012.htm</a></li><li>SIC, Circular Externa 002 de 2024: <a href="https://cancilleria.gov.co/normograma/compilacion/docs/circular_superindustria_0002_2024.htm" rel="noopener">https://cancilleria.gov.co/normograma/compilacion/docs/circular_superindustria_0002_2024.htm</a></li></ul>
+</article>

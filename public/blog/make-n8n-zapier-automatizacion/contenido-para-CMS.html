@@ -1,0 +1,108 @@
+<!-- NOD-INS-010 · Pegar dentro del editor HTML/bloque personalizado del CMS. Estilos mínimos en estilos-articulo.css -->
+<h1>Make, n8n y Zapier: cuál elegir para automatizar tu empresa</h1>
+<article>
+<p class="meta">Por Anuar F. Talaigua Almanza, CEO de Nódulo · 16 de diciembre de 2026 · Lectura de unos 9 min</p>
+<figure class="fig"><img src="imagenes/01_hero_make-n8n-zapier_1600x900.webp" alt="Tres rutas de automatización con pasos conectados que representan la elección entre plataformas de automatización" width="1600" height="900"></figure>
+<p>Si ya sabes que quieres automatizar tareas (pasar los datos de un formulario a una hoja de cálculo, avisar al equipo, preparar un seguimiento), aparece una decisión práctica: ¿Zapier, Make o n8n? Las tres son plataformas para conectar aplicaciones y encadenar pasos automáticos, pero parten de ideas distintas sobre quién construye, dónde corre y cuánto control te dan.</p>
+<p>La respuesta corta: <strong>Zapier y Make buscan que construyas sin escribir código; n8n pone más control y flexibilidad en manos de equipos con perfil técnico, y puede alojarse en tu propia infraestructura.</strong> La elección depende de quién va a mantener la automatización, qué datos pasan por ella y qué tan compleja es la lógica. Abajo tienes un marco de decisión, un ejemplo de flujo y un Excel gratuito con la matriz de comparación, un evaluador y un flujo de demostración para probar cada plataforma con el mismo caso.</p>
+<div class="takeaways">
+<h2 id="en-pocas-palabras">En pocas palabras</h2>
+<ul>
+<li>Las tres plataformas conectan aplicaciones y ejecutan pasos de forma automática; cambian el vocabulario, el modelo de uso y el control.</li>
+<li>Zapier y Make se presentan como herramientas para construir sin código; n8n combina un lienzo visual con código y puede autoalojarse.</li>
+<li>No elijas por popularidad: elige por quién la mantendrá, qué datos tocará y qué tan compleja es la lógica.</li>
+<li>Prueba las tres (o las dos finalistas) con el mismo flujo real y pequeño antes de decidir.</li>
+<li>Precios, límites y funciones cambian: verifícalos siempre en la página oficial el día que decidas.</li>
+</ul>
+</div>
+<h2 id="qué-hace-una-plataforma-de-automatización">¿Qué hace una plataforma de automatización?</h2>
+<p>Conecta aplicaciones y ejecuta una secuencia de pasos cuando ocurre algo: llega un formulario, se actualiza una fila, se programa una hora. Cada plataforma usa sus propias palabras para lo mismo:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Concepto</th>
+<th>Zapier</th>
+<th>Make</th>
+<th>n8n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>El flujo completo</td>
+<td>Zap</td>
+<td>Escenario (<em>scenario</em>)</td>
+<td>Flujo de trabajo (<em>workflow</em>)</td>
+</tr>
+<tr class="even">
+<td>Qué lo inicia</td>
+<td><em>Trigger</em> (evento de una app, horario o <em>webhook</em>)</td>
+<td>Primer módulo del escenario</td>
+<td>Nodo de inicio (<em>trigger node</em>)</td>
+</tr>
+<tr class="odd">
+<td>Cada paso</td>
+<td><em>Action</em></td>
+<td>Módulo</td>
+<td>Nodo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fuentes: documentación de cada fabricante (ver al final). Un <em>webhook</em> es una dirección web que recibe un aviso de otra aplicación y dispara el flujo.</p>
+<figure class="fig"><img src="imagenes/02_vocabulario-plataformas_1600x700.webp" alt="Cómo se llama el flujo, el inicio y cada paso en Zapier, Make y n8n" width="1600" height="700" loading="lazy"><figcaption>El mismo concepto con distinto nombre en cada plataforma.</figcaption></figure>
+<h2 id="qué-dice-cada-fabricante">Qué dice cada fabricante</h2>
+<p><strong>Zapier.</strong> Su documentación define un Zap como un flujo automatizado que corre en los servidores de Zapier por sí solo; lo inicia un evento de una aplicación, un horario o un <em>webhook</em>, y cada paso es una acción. Zapier explica que usa IA solo en los pasos que requieren criterio, y que el resto son pasos fijos que, según la propia página, son más rápidos y cuestan menos.</p>
+<p><strong>Make.</strong> Se describe como una plataforma de desarrollo «visualmente intuitiva» y sin código, donde se construye en un lienzo arrastrando y soltando, o pidiéndole a su asistente de IA una primera versión que luego se ajusta a mano. Su centro de ayuda organiza el trabajo en escenarios compuestos por módulos y rutas, con ajustes de ejecución y de manejo de errores, y permite encadenar escenarios. También ofrece agentes de IA a los que se les da una meta y herramientas.</p>
+<p><strong>n8n.</strong> Se presenta como una plataforma de código «fair-code» que combina un lienzo visual con código personalizado y puede ejecutarse alojada por ti (<em>self-hosted</em>) o en su nube. Su documentación distingue la edición comunitaria autoalojada (gratuita) de ediciones de pago (Business y Enterprise, con funciones como SSO o entornos), y planes en la nube. Su licencia es la Sustainable Use License, que no equivale a una licencia de código abierto tradicional: si vas a ofrecer n8n como parte de un servicio a terceros, lee la licencia con un abogado.</p>
+<blockquote>
+<p>Dato prudente: los tres fabricantes publican cifras de «integraciones disponibles» que varían entre sus propias páginas; por eso este artículo no las usa. Comprueba que tus aplicaciones concretas (correo, CRM, WhatsApp, contabilidad) estén disponibles en la plataforma que elijas.</p>
+</blockquote>
+<h2 id="seis-preguntas-para-decidir">Seis preguntas para decidir</h2>
+<ol type="1">
+<li><strong>¿Quién va a construir y mantener el flujo?</strong> Si es una persona administrativa sin perfil técnico, prioriza una herramienta que ese equipo pueda entender y corregir. Si hay un desarrollador, la flexibilidad del código pesa más.</li>
+<li><strong>¿Qué datos pasan por el flujo?</strong> Datos de clientes, pacientes o empleados exigen saber dónde se procesan y quién accede. Alojar la herramienta tú mismo (n8n) da más control sobre dónde viven los datos, pero también te hace responsable de la seguridad y las actualizaciones.</li>
+<li><strong>¿Qué tan compleja es la lógica?</strong> Un aviso de «formulario → hoja → correo» es sencillo en cualquiera. Ramas, bucles, transformaciones de datos o llamadas a APIs propias se sienten distinto en cada plataforma: pruébalo.</li>
+<li><strong>¿Dónde entra la IA?</strong> Pon IA solo donde haga falta criterio (clasificar, resumir, redactar un borrador) y deja el resto en pasos fijos y predecibles. Es el mismo principio que usa Zapier en su documentación y es buena práctica en cualquiera.</li>
+<li><strong>¿Cómo se manejan errores y registros?</strong> Una automatización que falla en silencio es peor que una manual. Revisa cómo cada plataforma te avisa, reintenta y deja historial.</li>
+<li><strong>¿Cuál es el costo total?</strong> Además del plan: tiempo de construcción, mantenimiento, servidor (si autoalojas) y consumo por uso. Cada plataforma mide el uso a su manera; compara con tu volumen real, no con el precio de la portada.</li>
+</ol>
+<h2 id="ejemplo-de-flujo-para-probarlas-solicitud-de-cotización">Ejemplo de flujo para probarlas: solicitud de cotización</h2>
+<p><span class="chip">Ejemplo hipotético</span> Un flujo pequeño y real para usar de «banco de pruebas» en las tres plataformas.</p>
+<ol type="1">
+<li><strong>Inicio:</strong> llega una solicitud desde un formulario web.</li>
+<li><strong>Registro:</strong> se guarda una fila en una hoja de cálculo con fecha y estado «Nuevo».</li>
+<li><strong>Clasificación con IA (opcional):</strong> un paso de IA propone la categoría y la urgencia. Es solo una sugerencia.</li>
+<li><strong>Revisión humana:</strong> una persona confirma la categoría antes de responder.</li>
+<li><strong>Respuesta:</strong> se prepara un borrador de correo para esa persona (no se envía solo).</li>
+<li><strong>Seguimiento:</strong> si pasan tres días sin respuesta del cliente, se avisa al equipo.</li>
+</ol>
+<figure class="fig"><img src="imagenes/03_flujo-cotizacion_1600x700.webp" alt="Flujo de seis pasos: formulario, registro, clasificación con IA, revisión humana, borrador de respuesta y seguimiento" width="1600" height="700" loading="lazy"><figcaption>Flujo de demostración para probar las tres plataformas.</figcaption></figure>
+<p>Construye este mismo flujo en cada plataforma finalista y compara: cuánto tardaste, qué tan claro quedó, qué errores aparecieron y cuánto costaría con tu volumen. El Excel descargable trae la plantilla de este flujo y una hoja para registrar la prueba.</p>
+<p>Para ejemplos de qué procesos conviene automatizar primero, mira los <a href="https://somosnodulo.com/blog/procesos-empresariales-automatizar">15 procesos empresariales a automatizar</a>; y si el canal es WhatsApp, revisa antes las reglas en <a href="https://somosnodulo.com/blog/whatsapp-automatizacion-empresas">automatización de WhatsApp para empresas</a>.</p>
+<h2 id="cuándo-no-conviene-automatizar-o-no-con-estas-herramientas">Cuándo no conviene automatizar (o no con estas herramientas)</h2>
+<ul>
+<li><strong>El proceso aún no está claro.</strong> Automatizar un desorden lo acelera.</li>
+<li><strong>Hay decisiones sensibles</strong> (salud, crédito, contratación, temas legales) sin revisión humana.</li>
+<li><strong>Datos personales sin base legal ni acuerdo con el proveedor.</strong> Consulta con un abogado (en Colombia, Ley 1581 de 2012).</li>
+<li><strong>Nadie será dueño del flujo.</strong> Una automatización sin responsable se rompe en silencio.</li>
+<li><strong>El caso es único y de bajo volumen:</strong> a veces una hoja de cálculo bien usada basta.</li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li>Elegir por moda y no por la tarea y el equipo.</li>
+<li>Comparar solo precios de portada, sin medir uso real.</li>
+<li>Poner IA en todos los pasos en lugar de solo donde hace falta criterio.</li>
+<li>No dejar registro ni alertas de errores.</li>
+<li>Enviar respuestas automáticas a clientes sin revisión humana en casos sensibles.</li>
+<li>No documentar qué hace cada flujo ni quién lo mantiene.</li>
+</ul>
+<aside class="cta" id="recurso"><img src="imagenes/05_matriz-portada_1200x800.webp" alt="Vista previa del Excel con matriz comparativa, evaluador y flujo de demostración" width="1200" height="800" loading="lazy"><div><div class="k">Recurso gratuito</div><h2>Matriz de comparación y flujo de demostración (Excel)</h2><p>Una matriz para comparar Zapier, Make y n8n con tus criterios, un evaluador con pesos editables, la plantilla del flujo «solicitud de cotización» para probarlas con el mismo caso y un registro de prueba.</p><a class="btn" href="descargas/Matriz_Automatizacion_Make_n8n_Zapier_Nodulo.xlsx" download>Descargar la matriz (Excel)</a><small>Descarga directa, sin formulario. Archivo Excel con fórmulas.</small></div></aside>
+<h2 id="conclusión">Conclusión</h2>
+<p>No hay una ganadora universal. Si el equipo no es técnico y quiere construir rápido, Zapier o Make suelen ser el punto de partida; si necesitas control sobre dónde corre la herramienta o código a medida, n8n merece una prueba. En todos los casos, decide con un flujo real pequeño, con registro de errores y con una persona responsable.</p>
+<h2 id="transparencia">Transparencia</h2>
+<p>En Nódulo diseñamos automatizaciones y agentes de IA para empresas y trabajamos con distintas plataformas. Este artículo describe lo que cada fabricante dice de sí mismo y no es una recomendación comercial.</p>
+<aside class="cta2" id="trabaja-con-nodulo"><h2>¿Quieres que probemos tu flujo en la plataforma adecuada?</h2><p>En Nódulo diseñamos y mantenemos automatizaciones con permisos claros, registro de errores y revisión humana donde importa. Cuéntanos qué proceso quieres automatizar y lo revisamos contigo.</p><a class="btn" href="https://wa.me/573011288232">Hablar con Nódulo</a></aside>
+
+<h2>Preguntas frecuentes</h2><h3>¿Cuál es la diferencia entre Zapier, Make y n8n?</h3><p>Las tres conectan aplicaciones y ejecutan pasos automáticos. Zapier y Make se presentan como herramientas para construir sin código; n8n combina un lienzo visual con código y puede alojarse en tu propia infraestructura.</p><h3>¿Se puede instalar n8n en mi propio servidor?</h3><p>Sí. Según su documentación, n8n puede ejecutarse autoalojado o en su nube, y la edición comunitaria autoalojada es gratuita. Alojarlo tú implica encargarte del mantenimiento y la seguridad.</p><h3>¿n8n es de código abierto?</h3><p>n8n se describe como «fair-code» y usa la Sustainable Use License, que no equivale a una licencia de código abierto tradicional. Lee la licencia si vas a usarlo para ofrecer servicios a terceros.</p><h3>¿Cuál es la más barata?</h3><p>Depende del volumen de uso y del plan; cada plataforma mide el consumo a su manera y los precios cambian. Compara con tu volumen real en las páginas oficiales.</p><h3>¿Puedo poner IA en una automatización?</h3><p>Sí, y conviene usarla solo en los pasos que necesitan criterio (clasificar, resumir, redactar un borrador), con revisión humana en decisiones sensibles.</p>
+<h2>Artículos relacionados</h2><ul class="rel"><li><a href="https://somosnodulo.com/blog/herramientas-ia-empresas">Mejores herramientas de IA para empresas: cómo elegir según la tarea</a></li><li><a href="https://somosnodulo.com/blog/procesos-empresariales-automatizar">15 procesos empresariales que puedes automatizar con IA</a></li><li><a href="https://somosnodulo.com/blog/whatsapp-automatizacion-empresas">Automatización de WhatsApp para empresas: guía y pack de plantillas</a></li><li><a href="https://somosnodulo.com/blog/prompts-profesionales-empresas">Prompts profesionales para empresas: guía, plantilla y biblioteca por área</a></li></ul>
+<h2>Fuentes</h2><ul class="src"><li>Zapier, «What is Zapier?» (documentación): <a href="https://docs.zapier.com/zaps/what-is-zapier" rel="noopener">https://docs.zapier.com/zaps/what-is-zapier</a></li><li>Make, página de producto: <a href="https://www.make.com/en/product" rel="noopener">https://www.make.com/en/product</a></li><li>Make, Centro de ayuda: Scenarios: <a href="https://help.make.com/scenarios.md" rel="noopener">https://help.make.com/scenarios.md</a></li><li>n8n, repositorio y README (licencia fair-code, autoalojamiento): <a href="https://github.com/n8n-io/n8n" rel="noopener">https://github.com/n8n-io/n8n</a></li><li>n8n Docs, «Choose your n8n» (nube y ediciones autoalojadas): <a href="https://docs.n8n.io/choose-n8n/" rel="noopener">https://docs.n8n.io/choose-n8n/</a></li><li>Congreso de la República de Colombia, Ley 1581 de 2012 (referencia normativa; consulta con un abogado): <a href="http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html" rel="noopener">http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html</a></li></ul>
+</article>

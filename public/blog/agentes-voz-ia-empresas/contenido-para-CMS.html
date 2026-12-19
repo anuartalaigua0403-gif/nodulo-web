@@ -1,0 +1,128 @@
+<!-- NOD-INS-018 · Pegar dentro del editor HTML/bloque personalizado del CMS. Estilos mínimos en estilos-articulo.css -->
+<h1>Agentes de voz con IA: cuándo usarlos, cómo diseñarlos y cómo evaluarlos</h1>
+<article>
+<p class="meta">Por Anuar F. Talaigua Almanza, CEO de Nódulo · 16 de diciembre de 2026 · Lectura de unos 13 min</p>
+<figure class="fig"><img src="imagenes/01_hero_agentes-de-voz_1600x900.webp" alt="Teléfono con ondas de sonido y burbujas de conversación junto a una lista de verificación" width="1600" height="900"></figure>
+<p>Contestar el teléfono parece una tarea perfecta para automatizar: preguntas repetidas, horarios, citas, direcciones. Un <strong>agente de voz con IA</strong> conversa por teléfono (o por un canal de voz) con lenguaje natural, entiende lo que dice la persona y responde hablando. Pero una llamada es un canal exigente: la gente interrumpe, el silencio incomoda, la voz transmite emociones y, en Colombia, grabar o usar datos personales tiene reglas.</p>
+<p>Esta guía explica qué es y qué no es un agente de voz, para qué casos sirve, qué cuidar en el diseño (demora, interrupciones, traspaso a una persona), qué revisar en Colombia y cómo evaluar una solución antes de contratarla. Al final puedes descargar un checklist de evaluación gratuito en PDF.</p>
+<div class="takeaways">
+<h2 id="en-pocas-palabras">En pocas palabras</h2>
+<ul>
+<li>Un agente de voz sirve mejor para llamadas <strong>frecuentes, acotadas y de bajo riesgo</strong>: horarios, ubicación, agendar o confirmar citas, estado de un pedido.</li>
+<li>Debe poder pasar la llamada a una persona en cualquier momento, con el contexto de lo conversado.</li>
+<li>La demora (el tiempo hasta que el agente empieza a hablar) y las interrupciones son parte central del diseño, no un detalle técnico.</li>
+<li>En Colombia, avisa que es un asistente automático, informa si la llamada se graba y para qué, y guarda prueba de la autorización (Ley 1581 de 2012). Consulta con un abogado.</li>
+<li>Evalúa con llamadas reales de prueba, no solo con demostraciones del proveedor.</li>
+</ul>
+</div>
+<figure class="fig"><img src="imagenes/02_flujo-llamada_1600x700.webp" alt="Flujo de una llamada con agente de voz: saludo y aviso, entender la solicitud, resolver o consultar, confirmar y traspasar a una persona" width="1600" height="700" loading="lazy"><figcaption>Una llamada bien diseñada siempre tiene salida a una persona.</figcaption></figure>
+<h2 id="qué-es-un-agente-de-voz-y-qué-no-es">Qué es un agente de voz (y qué no es)</h2>
+<p>Un menú de voz clásico (IVR) te hace elegir opciones: «marque 1 para citas». Un agente de voz con IA permite hablar con naturalidad: «quiero cambiar mi cita del jueves». Por debajo hay componentes que reconocen la voz, un modelo que decide qué responder, herramientas que consultan o escriben en tus sistemas (por ejemplo la agenda) y una voz que responde. Algunos servicios trabajan voz a voz y otros encadenan reconocimiento, modelo y síntesis; la documentación de OpenAI, por ejemplo, describe su API de tiempo real como una interfaz de voz a voz para agentes conversacionales, con interrupciones, uso de herramientas y «baja latencia en el primer audio», sin dar mediciones.</p>
+<p>Lo que <strong>no</strong> es: una persona, un sistema infalible ni una forma de evitar la responsabilidad del negocio sobre lo que dice. Si el agente promete algo, quien responde es tu empresa.</p>
+<h2 id="casos-donde-sirve-y-casos-donde-no">Casos donde sirve y casos donde no</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Tipo de llamada</th>
+<th>¿Conviene?</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Horarios, ubicación, cómo llegar</td>
+<td>Sí</td>
+<td>Frecuente, bajo riesgo, respuestas fijas</td>
+</tr>
+<tr class="even">
+<td>Agendar, confirmar o reprogramar citas</td>
+<td>Sí, con confirmación</td>
+<td>Estructurada; una persona o el sistema confirma la escritura en la agenda</td>
+</tr>
+<tr class="odd">
+<td>Estado de un pedido o un trámite</td>
+<td>Sí, con verificación de identidad</td>
+<td>Requiere consultar un sistema y proteger datos</td>
+</tr>
+<tr class="even">
+<td>Calificar un interesado y agendar una visita</td>
+<td>Con cuidado</td>
+<td>Revisa consentimiento y horarios de contacto comercial</td>
+</tr>
+<tr class="odd">
+<td>Quejas, malas noticias, negociación</td>
+<td>No (persona)</td>
+<td>Exige empatía, criterio y responsabilidad</td>
+</tr>
+<tr class="even">
+<td>Urgencias, temas de salud o seguridad</td>
+<td>No (persona o canal de emergencia)</td>
+<td>El riesgo es alto; define el traspaso desde el diseño</td>
+</tr>
+<tr class="odd">
+<td>Cobranza</td>
+<td>Solo con asesoría especializada</td>
+<td>Reglas estrictas de la Ley 2300 y de datos</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="diseño-lo-que-hace-que-suene-bien-o-mal">Diseño: lo que hace que suene bien o mal</h2>
+<p>La guía de buenas prácticas de Microsoft para agentes de voz da pautas útiles, que aplican más allá de su plataforma:</p>
+<ul>
+<li><strong>Diseña primero la demora.</strong> Lo que la persona percibe es el tiempo hasta el primer audio, no el tiempo total de la respuesta. Mantén instrucciones y contexto cortos y pocas herramientas, porque cada una añade carga a cada turno. Si una consulta tarda, el agente puede decir una frase de espera, pero la guía advierte que esa frase nunca debe dar a entender que una acción ya se completó.</li>
+<li><strong>Deja que la persona interrumpa.</strong> Si aumentan las interrupciones, suele ser señal de respuestas demasiado largas: acórtalas antes de ajustar la detección.</li>
+<li><strong>Prueba con audio real, no solo con texto:</strong> respuestas cortas («sí», «no», un número), silencios largos, ruido e interrupciones, y también los fallos (una herramienta que no responde, una verificación que falla).</li>
+<li><strong>Evalúa de forma continua</strong> transcripciones y resultados, y complementa con revisión humana de pronunciación y tono.</li>
+<li><strong>Define el traspaso a una persona:</strong> qué intenciones lo requieren, qué dice el agente antes de transferir, qué contexto pasa y qué ocurre si nadie contesta. La guía añade no afirmar que la transferencia se hizo hasta que el sistema lo confirme.</li>
+<li><strong>Protege los datos:</strong> verifica la identidad antes de dar información, pide confirmación antes de acciones importantes y no leas en voz alta datos sensibles. Esa documentación indica además que, en su plataforma, el almacenamiento de las conversaciones viene desactivado por defecto y que, al activarlo, también se guarda el audio; confirma qué guarda cada proveedor.</li>
+<li><strong>Voz responsable:</strong> no imites la voz de una persona real sin sus derechos y aprobaciones.</li>
+</ul>
+<p><span class="chip">Ejemplo hipotético</span> Escenario ilustrativo, no un caso real ni una promesa de resultado.</p>
+<p>Un consultorio recibe llamadas para pedir y mover citas. El agente saluda, avisa que es un asistente automático y que la llamada puede grabarse con una finalidad informada, y pregunta en qué puede ayudar. Si la persona pide cambiar una cita, el agente propone horarios disponibles y repite la fecha para confirmar. Si menciona dolor, urgencia o pide hablar con alguien, el agente deja de intentar resolver y transfiere a recepción con un resumen. Si nadie contesta, ofrece dejar un mensaje y avisa que recibirá respuesta en horario de atención.</p>
+<h2 id="qué-revisar-en-colombia">Qué revisar en Colombia</h2>
+<ul>
+<li><strong>Datos personales y grabación (Ley 1581 de 2012).</strong> La voz, el número telefónico y lo que dice la persona pueden ser datos personales. El Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) señala que la autorización puede darse por escrito, de forma oral o mediante conductas inequívocas, que el silencio no equivale a una conducta inequívoca y que el responsable debe conservar prueba de la autorización. Informa al inicio de la llamada si se graba y para qué, y define cuánto tiempo guardas el audio y las transcripciones. Consulta con un abogado cómo documentarlo.</li>
+<li><strong>Mensajes y llamadas comerciales (Ley 2300 de 2023).</strong> La ley cubre la gestión de cobranza y los mensajes publicitarios y llamadas comerciales, y fija horarios: lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m., sin domingos ni festivos. Antes de usar un agente para llamadas de salida, valida con un abogado qué aplica a tu caso.</li>
+<li><strong>IA y datos personales.</strong> La Circular Externa 002 de 2024 de la SIC plantea que el tratamiento de datos personales en sistemas de IA debe pasar pruebas de idoneidad, necesidad, razonabilidad y proporcionalidad, aplicar privacidad desde el diseño y por defecto, y permitir demostrar el cumplimiento.</li>
+<li><strong>Proveedores y grabación.</strong> Al contratar telefonía, los proveedores suelen advertir que las obligaciones legales de grabar y obtener consentimiento son del cliente; por ejemplo, Twilio recomienda consultar a un asesor legal sobre las leyes aplicables a las comunicaciones que grabes. Revisa dónde se almacenan los datos y quién accede.</li>
+<li><strong>Nombre de «asistente»:</strong> no hagas pasar al agente por una persona. Es una buena práctica editorial y reduce reclamos.</li>
+</ul>
+<h2 id="cómo-evaluar-una-solución-antes-de-contratarla">Cómo evaluar una solución antes de contratarla</h2>
+<ol type="1">
+<li><strong>Define un caso concreto</strong> (por ejemplo, confirmar citas) y su medida de éxito: llamadas resueltas sin traspaso, tiempo de espera, errores y quejas.</li>
+<li><strong>Pide una prueba con tus llamadas reales</strong> (con datos permitidos), en español colombiano, con ruido y acentos distintos.</li>
+<li><strong>Revisa el traspaso:</strong> ¿cómo llega la llamada a una persona y con qué contexto?</li>
+<li><strong>Revisa los datos:</strong> dónde se guarda el audio, por cuánto tiempo, quién accede, cómo se borra y si se usa para entrenar modelos.</li>
+<li><strong>Verifica cumplimiento:</strong> aviso de asistente automático, aviso de grabación, horarios y manejo de solicitudes de los titulares.</li>
+<li><strong>Pilota con volumen pequeño</strong> antes de ampliar, y mide con tus propios números.</li>
+</ol>
+<p>Para ordenar el resto de la atención al cliente por mensajes, mira la guía de <a href="https://somosnodulo.com/blog/whatsapp-automatizacion-empresas">automatización de WhatsApp para empresas</a> y la de <a href="https://somosnodulo.com/blog/seguimiento-clientes-automatizar">seguimiento de clientes</a>. Para el marco de datos y seguridad, lee <a href="https://somosnodulo.com/blog/ia-privacidad-seguridad-gobernanza">privacidad, seguridad y gobernanza antes de automatizar</a>.</p>
+<h2 id="cuándo-no-conviene">Cuándo no conviene</h2>
+<ul>
+<li><strong>Llamadas con alto componente emocional o de riesgo.</strong></li>
+<li><strong>Cuando no hay una persona disponible</strong> para recibir los traspasos.</li>
+<li><strong>Cuando no sabes qué hará el proveedor con el audio.</strong></li>
+<li><strong>Si el proceso de atención por teléfono aún no está ordenado:</strong> automatizar el desorden no lo arregla.</li>
+<li><strong>Para llamadas de salida sin consentimiento y horarios resueltos.</strong></li>
+</ul>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Probar solo con demostraciones</strong> del proveedor y no con llamadas reales.</li>
+<li><strong>No avisar</strong> que es un asistente ni que se graba.</li>
+<li><strong>Dar demasiadas herramientas</strong> al agente y generar demoras.</li>
+<li><strong>No diseñar el traspaso</strong> o decir que se transfirió sin confirmarlo.</li>
+<li><strong>Respuestas largas</strong> que la gente interrumpe.</li>
+<li><strong>Medir solo ahorro de costos</strong> y no la calidad percibida.</li>
+<li><strong>Prometer resultados</strong> sin medirlos.</li>
+</ul>
+<aside class="cta" id="recurso"><img src="imagenes/05_checklist-portada_1200x800.webp" alt="Portada del checklist de evaluación de agentes de voz con casillas y tablero de piloto" width="1200" height="800" loading="lazy"><div><div class="k">Recurso gratuito</div><h2>Checklist de evaluación de agentes de voz (PDF)</h2><p>Una lista para elegir el caso de uso, preguntas para el proveedor, casos de prueba con llamadas reales, diseño del traspaso a una persona, reglas para Colombia, guion de aviso y un tablero de piloto.</p><a class="btn" href="descargas/Checklist_Evaluacion_Agentes_de_Voz_Nodulo.pdf" download>Descargar el checklist (PDF)</a><small>Descarga directa, sin formulario. PDF · para imprimir o usar en pantalla.</small></div></aside>
+<h2 id="conclusión">Conclusión</h2>
+<p>Un agente de voz puede aliviar las llamadas repetitivas, siempre que el caso sea acotado, la persona pueda pasar a un humano en cualquier momento y los datos estén cuidados. Evalúa con llamadas reales, define el traspaso antes de lanzar y empieza con un piloto pequeño que puedas medir.</p>
+<h2 id="transparencia">Transparencia</h2>
+<p>En Nódulo diseñamos automatizaciones y agentes de IA para empresas, incluidos agentes de voz, y el autor es el CEO de Nódulo. Este artículo es una guía general: no ofrece asesoría legal ni recomienda un proveedor. Las descripciones de productos son de sus fabricantes.</p>
+<aside class="cta2" id="trabaja-con-nodulo"><h2>¿Quieres evaluar un agente de voz para tu negocio sin arriesgar la atención?</h2><p>En Nódulo diseñamos pilotos de voz con traspaso a una persona, reglas claras de datos y medición con tus propios números. Cuéntanos qué llamadas recibes hoy.</p><a class="btn" href="https://wa.me/573011288232">Hablar con Nódulo</a></aside>
+
+<h2>Preguntas frecuentes</h2><h3>¿Qué es un agente de voz con IA?</h3><p>Es un sistema que conversa por voz con lenguaje natural: reconoce lo que dice la persona, decide qué responder, puede consultar o escribir en tus sistemas y responde hablando.</p><h3>¿En qué llamadas conviene usarlo?</h3><p>En llamadas frecuentes, acotadas y de bajo riesgo, como horarios, ubicación, agendar o confirmar citas o consultar el estado de un pedido, con traspaso a una persona cuando haga falta.</p><h3>¿Debo avisar que es una IA y que la llamada se graba?</h3><p>Es una buena práctica no hacer pasar al agente por una persona. Para la grabación, la Ley 1581 de 2012 exige autorización del titular y conservar prueba de ella; consulta con un abogado cómo hacerlo en tus llamadas.</p><h3>¿Qué horarios aplican a llamadas comerciales en Colombia?</h3><p>La Ley 2300 de 2023 fija, para mensajes publicitarios y llamadas comerciales, lunes a viernes de 7:00 a. m. a 7:00 p. m. y sábados de 8:00 a. m. a 3:00 p. m., sin domingos ni festivos. Confirma con un abogado cómo aplica a tu caso.</p><h3>¿Cómo evalúo un proveedor?</h3><p>Define un caso concreto, pide una prueba con tus llamadas reales, revisa el traspaso a una persona, el manejo del audio y los datos, y pilota con volumen pequeño midiendo tus propios números.</p>
+<h2>Artículos relacionados</h2><ul class="rel"><li><a href="https://somosnodulo.com/blog/whatsapp-automatizacion-empresas">Automatización de WhatsApp para empresas: guía y pack de plantillas</a></li><li><a href="https://somosnodulo.com/blog/seguimiento-clientes-automatizar">Seguimiento a clientes: cómo automatizarlo sin perder el trato humano</a></li><li><a href="https://somosnodulo.com/blog/ia-clinicas-consultorios">IA para clínicas y consultorios: checklist administrativo (sin consejo clínico)</a></li><li><a href="https://somosnodulo.com/blog/ia-privacidad-seguridad-gobernanza">IA en empresas: privacidad, seguridad y gobernanza antes de automatizar</a></li></ul>
+<h2>Fuentes</h2><ul class="src"><li>Microsoft Learn, «Best practices for voice-based agents» (Microsoft Foundry): <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/voice-agent-best-practice" rel="noopener">https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/voice-agent-best-practice</a></li><li>OpenAI, documentación de la Realtime API: <a href="https://developers.openai.com/api/docs/guides/realtime" rel="noopener">https://developers.openai.com/api/docs/guides/realtime</a></li><li>Twilio, documentación sobre grabación de llamadas (TwiML Record): <a href="https://www.twilio.com/docs/voice/twiml/record" rel="noopener">https://www.twilio.com/docs/voice/twiml/record</a></li><li>Decreto 1377 de 2013, arts. 7 y 8 (normograma DIAN; compilado en el Decreto 1074 de 2015): <a href="https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1377_2013.htm" rel="noopener">https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1377_2013.htm</a></li><li>Ley 1581 de 2012 (normograma DIAN; consulta con un abogado): <a href="https://normograma.dian.gov.co/dian/compilacion/docs/ley_1581_2012.htm" rel="noopener">https://normograma.dian.gov.co/dian/compilacion/docs/ley_1581_2012.htm</a></li><li>Ley 2300 de 2023 (normograma DIAN; consulta con un abogado): <a href="https://normograma.dian.gov.co/dian/compilacion/docs/ley_2300_2023.htm" rel="noopener">https://normograma.dian.gov.co/dian/compilacion/docs/ley_2300_2023.htm</a></li><li>SIC, Circular Externa 002 de 2024: <a href="https://cancilleria.gov.co/normograma/compilacion/docs/circular_superindustria_0002_2024.htm" rel="noopener">https://cancilleria.gov.co/normograma/compilacion/docs/circular_superindustria_0002_2024.htm</a></li></ul>
+</article>

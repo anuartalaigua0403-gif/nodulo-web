@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cómo implementar inteligencia artificial en una empresa | Nódulo Insights</title><meta name="description" content="Guía práctica para implementar IA en tu empresa: elige un proceso, prepara datos, pilota en pequeño, define responsables y mide. Con roadmap descargable."><link rel="canonical" href="https://somosnodulo.com/blog/implementar-ia-empresa">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_CO"><meta property="og:title" content="Cómo implementar inteligencia artificial en una empresa"><meta property="og:description" content="Guía práctica para implementar IA en tu empresa: elige un proceso, prepara datos, pilota en pequeño, define responsables y mide. Con roadmap descargable."><meta property="og:url" content="https://somosnodulo.com/blog/implementar-ia-empresa"><meta property="og:image" content="https://somosnodulo.com/blog/implementar-ia-empresaimagenes/05_open-graph_1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cómo implementar inteligencia artificial en una empresa: guía paso a paso", "description": "Guía práctica para implementar IA en tu empresa: elige un proceso, prepara datos, pilota en pequeño, define responsables y mide. Con roadmap descargable.", "image": ["https://somosnodulo.com/blog/implementar-ia-empresaimagenes/05_open-graph_1200x630.jpg"], "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Anuar F. Talaigua Almanza", "jobTitle": "CEO de Nódulo"}, "publisher": {"@type": "Organization", "name": "Nódulo", "logo": {"@type": "ImageObject", "url": "https://somosnodulo.com/assets/img/logo-nodulo.webp"}}, "mainEntityOfPage": "https://somosnodulo.com/blog/implementar-ia-empresa", "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosnodulo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://somosnodulo.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Inteligencia Artificial y Agentes", "item": "https://somosnodulo.com/blog/inteligencia-artificial-agentes"}, {"@type": "ListItem", "position": 4, "name": "Cómo implementar inteligencia artificial en una empresa: guía paso a paso", "item": "https://somosnodulo.com/blog/implementar-ia-empresa"}]}]</script><style>
+:root{--ink:#081020;--blue:#3B82F6;--vio:#8B5CF6;--cyan:#22D3EE;--gray:#94A3B8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Sora,system-ui,-apple-system,Segoe UI,sans-serif;background:#fff;color:#1e293b}
+.nav{background:var(--ink);padding:16px 28px;display:flex;justify-content:space-between;align-items:center}.nav img{height:30px;display:block}.nav a{color:var(--gray);font-size:13px;text-decoration:none}
+.art pre,.wrap pre{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;background:#F1F5F9;border-left:3px solid var(--blue);border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.55;max-width:100%;overflow-x:auto}.wrap pre code{background:none;padding:0;font-family:inherit}
+.line{height:3px;background:linear-gradient(90deg,var(--blue),var(--vio))}
+.hero img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover}
+.wrap{max-width:760px;margin:0 auto;padding:34px 22px 30px}
+.crumbs{font-size:12.5px;color:#64748b}.crumbs a{color:#64748b}.cat{display:inline-block;margin:18px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:600}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.15;color:var(--ink);margin:0 0 14px;font-weight:700}
+.meta{font-size:13px;color:#64748b;margin-bottom:8px}
+.wrap h2{font-size:clamp(21px,3vw,26px);color:var(--ink);margin:2.3rem 0 .7rem;line-height:1.25;font-weight:700}
+.wrap h3{font-size:18px;color:var(--ink);margin:1.6rem 0 .4rem}
+.wrap p,.wrap li{font-size:17px;line-height:1.75}.wrap a{color:#1d4ed8}
+.wrap ul,.wrap ol{padding-left:1.25rem}.wrap li{margin:.35rem 0}
+.tw{overflow-x:auto;margin:1.2rem 0}table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}th{background:var(--ink);color:#fff;text-align:left;padding:10px 12px}td{padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+.takeaways{background:#f1f5ff;border-left:4px solid var(--blue);padding:6px 20px 6px 22px;border-radius:0 10px 10px 0;margin:1rem 0}
+.takeaways ul{padding-left:1rem}
+.callout{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:6px 18px;margin:1.4rem 0}
+.fig{margin:1.7rem 0}.fig img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #e2e8f0}figcaption{font-size:13px;color:#64748b;margin-top:8px}
+.chip{display:inline-block;background:#ede9fe;color:#6d28d9;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin-right:6px}
+.cta{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center;background:var(--ink);color:#e2e8f0;border-radius:16px;padding:22px;margin:2.4rem 0}
+.cta img{width:100%;height:auto;border-radius:10px;align-self:center}.cta p{color:#cbd5e1;font-size:15.5px;line-height:1.65}.cta .k{color:var(--cyan);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.cta h2{color:#fff!important;font-size:22px!important;margin:.3rem 0 .6rem!important}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff!important;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px}.cta small{display:block;margin-top:10px;color:var(--gray);font-size:12px}
+.cta2{background:linear-gradient(135deg,#0b1a33,#1b1b4b);color:#e2e8f0;border-radius:16px;padding:26px;margin:2.4rem 0}.cta2 h2{color:#fff!important;margin:0 0 .5rem!important}.cta2 p{color:#cbd5e1;font-size:16px}
+.rel li,.src li{font-size:15px}.src{word-break:break-word}.src li{font-size:14px}
+.foot{background:var(--ink);color:var(--gray);text-align:center;font-size:13px;padding:22px}
+@media(max-width:640px){.cta{grid-template-columns:1fr}.wrap p,.wrap li{font-size:16px}table{font-size:13.5px}}
+</style></head><body>
+<header class="nav"><a href="https://somosnodulo.com/"><img src="/blog/implementar-ia-empresa/imagenes/logo_nodulo_blanco.png" alt="Nódulo" width="110" height="30"></a><a href="https://somosnodulo.com/blog">Blog</a></header><div class="line"></div>
+<main class="wrap"><nav class="crumbs" aria-label="Migas de pan"><a href="https://somosnodulo.com/">Inicio</a> › <a href="https://somosnodulo.com/blog">Blog</a> › <a href="https://somosnodulo.com/blog/inteligencia-artificial-agentes">Inteligencia Artificial y Agentes</a></nav><span class="cat">Inteligencia Artificial y Agentes</span><h1>Cómo implementar inteligencia artificial en una empresa: guía paso a paso</h1>
+<article>
+<p class="meta">Por Anuar F. Talaigua Almanza, CEO de Nódulo · 16 de diciembre de 2026 · Lectura de unos 10 min</p>
+<figure class="fig"><img src="/blog/implementar-ia-empresa/imagenes/01_hero_implementar-ia-empresa_1600x900.webp" alt="Camino con seis hitos numerados que representan los pasos para implementar inteligencia artificial en una empresa" width="1600" height="900"></figure>
+<p>Imagina esto: tu empresa contrata una herramienta de IA, el equipo la prueba durante una semana y después nadie vuelve a abrirla. No falló la tecnología. Faltó un plan: ¿para qué proceso?, ¿con qué datos?, ¿quién responde por el resultado?, ¿cómo sabremos si funcionó?</p>
+<p>Implementar inteligencia artificial en una empresa no es comprar una licencia ni «instalar un robot». Es elegir un problema concreto, probar una solución en pequeño, medirla y decidir con evidencia si se escala. Esta guía te lleva por ese camino en seis pasos, sin humo y sin prometer resultados garantizados. Al final tienes un roadmap descargable para llevarlo a tu propia empresa.</p>
+<div class="takeaways">
+<h2 id="en-pocas-palabras">En pocas palabras</h2>
+<ul>
+<li>Empieza por un problema y un resultado medible, no por una herramienta.</li>
+<li>Elige un solo proceso para el primer piloto: frecuente, acotado, con datos disponibles y riesgo bajo.</li>
+<li>Usa la solución más simple que funcione: a veces es una automatización o un asistente, no un agente.</li>
+<li>Define quién responde, qué datos se pueden usar y cuándo interviene una persona.</li>
+<li>Un piloto sin fecha de decisión ni métricas es solo un experimento. Mide, decide y recién entonces escala.</li>
+</ul>
+</div>
+<figure class="fig"><img src="/blog/implementar-ia-empresa/imagenes/02_roadmap-6-pasos_1600x700.webp" alt="Roadmap de seis pasos: definir el problema, elegir un proceso, preparar datos y reglas, elegir la solución simple, pilotar y decidir" width="1600" height="700" loading="lazy"><figcaption>Los seis pasos de la guía, con el entregable de cada uno.</figcaption></figure>
+<h2 id="paso-1-define-el-problema-y-el-resultado-medible">Paso 1. Define el problema y el resultado medible</h2>
+<p>Escribe en una frase el problema y en otra el resultado que esperas. «Quiero usar IA» no es un objetivo; «reducir el tiempo que tardamos en responder cotizaciones» sí lo es, porque puedes medirlo antes y después.</p>
+<p>Antes de tocar ninguna herramienta, anota la línea base: cuánto tarda hoy el proceso, quién lo hace, cuántas veces se repite y qué errores comete. Sin ese punto de partida no podrás saber si la IA ayudó.</p>
+<h2 id="paso-2-haz-un-inventario-de-procesos-y-elige-uno">Paso 2. Haz un inventario de procesos y elige uno</h2>
+<p>Lista los procesos donde el equipo pierde tiempo en tareas repetitivas o de preparación de información. Puntúalos con cinco criterios sencillos: impacto potencial, frecuencia, riesgo si falla, disponibilidad de datos y facilidad de empezar. El primer piloto suele ser el que combina buen impacto, bajo riesgo y esfuerzo moderado.</p>
+<figure class="fig"><img src="/blog/implementar-ia-empresa/imagenes/03_matriz-impacto-esfuerzo_1200x1000.webp" alt="Matriz de impacto y esfuerzo con cuatro cuadrantes para elegir el primer proceso a mejorar con IA" width="1200" height="1000" loading="lazy"><figcaption>Ejemplo ilustrativo de priorización. Los procesos del dibujo son hipotéticos.</figcaption></figure>
+<p>Si necesitas ideas de por dónde empezar, en un próximo artículo reuniremos 15 procesos empresariales que se pueden automatizar.</p>
+<h2 id="paso-3-prepara-datos-accesos-y-reglas-de-uso">Paso 3. Prepara datos, accesos y reglas de uso</h2>
+<p>La IA trabaja con lo que le des. Antes del piloto, revisa tres cosas:</p>
+<ol type="1">
+<li><strong>Datos:</strong> ¿dónde están, quién los mantiene y están actualizados? Un catálogo desordenado producirá respuestas desordenadas.</li>
+<li><strong>Accesos:</strong> define qué puede ver y qué puede hacer cada herramienta, con permisos mínimos.</li>
+<li><strong>Reglas de uso para el equipo:</strong> qué información sí y cuál no se puede cargar en herramientas de IA (por ejemplo, datos personales de clientes, información financiera sensible o secretos comerciales) y quién autoriza excepciones.</li>
+</ol>
+<h2 id="paso-4-elige-la-solución-más-simple-que-funcione">Paso 4. Elige la solución más simple que funcione</h2>
+<p>Anthropic, en su guía <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>, recomienda empezar por la solución más simple y añadir complejidad solo cuando mejora de forma demostrable el resultado, porque los sistemas más autónomos suelen costar más y pueden acumular errores. Para una empresa, el orden práctico es: automatización con reglas, asistente o copiloto, agente con aprobación humana y, solo si hace falta, un equipo de agentes. Si dudas entre ellos, lee nuestra comparativa de <a href="https://somosnodulo.com/blog/copilotos-asistentes-agentes-ia">copilotos, asistentes y agentes</a>.</p>
+<h2 id="paso-5-pilota-en-pequeño-con-fecha-de-decisión">Paso 5. Pilota en pequeño, con fecha de decisión</h2>
+<p>Un buen piloto tiene un alcance limitado y una forma clara de terminar. Define, por escrito:</p>
+<ul>
+<li><strong>Alcance:</strong> un proceso, un equipo, un conjunto limitado de casos.</li>
+<li><strong>Responsable:</strong> una persona con nombre que responde por el piloto.</li>
+<li><strong>Métricas:</strong> las mismas de la línea base (tiempo, errores, satisfacción, costo) más una medida de calidad revisada por una persona.</li>
+<li><strong>Control humano:</strong> qué acciones requieren aprobación antes de ejecutarse.</li>
+<li><strong>Criterios de éxito y de parada:</strong> qué resultado lo hace valioso y qué problema lo detiene.</li>
+<li><strong>Fecha de decisión:</strong> cuándo se evalúa y quién decide.</li>
+</ul>
+<p>Prueba con pocos casos reales y revisa los resultados con una persona antes de ampliar.</p>
+<h2 id="paso-6-mide-decide-y-escala-o-detén">Paso 6. Mide, decide y escala o detén</h2>
+<p>Al llegar la fecha de decisión, compara contra la línea base. Hay tres salidas válidas: escalar (con los ajustes aprendidos), ajustar y repetir el piloto, o detenerlo. Detener también es un resultado útil: te ahorra una inversión mayor en algo que no funciona.</p>
+<p>Si escalas, planifica lo que suele olvidarse: capacitación del equipo, mantenimiento (los datos y las reglas cambian), seguimiento de costos y un canal para que las personas reporten errores.</p>
+<h2 id="gobernanza-sin-burocracia-cuatro-preguntas">Gobernanza sin burocracia: cuatro preguntas</h2>
+<p>El marco de gestión de riesgos de IA del NIST (AI RMF), de uso voluntario, organiza el trabajo en cuatro funciones: gobernar, mapear, medir y gestionar. No necesitas adoptarlo completo para aprovechar la idea. Para una pyme se traduce en cuatro preguntas:</p>
+<figure class="fig"><img src="/blog/implementar-ia-empresa/imagenes/04_gobernanza-cuatro-preguntas_1600x700.webp" alt="Cuatro preguntas de gobernanza de IA para pymes: gobernar, mapear, medir y gestionar" width="1600" height="700" loading="lazy"><figcaption>Adaptación práctica de las cuatro funciones del NIST AI RMF.</figcaption></figure>
+<ol type="1">
+<li><strong>Gobernar:</strong> ¿quién responde y qué reglas de uso tenemos?</li>
+<li><strong>Mapear:</strong> ¿en qué contexto se usa, qué puede salir mal y a quién afectaría?</li>
+<li><strong>Medir:</strong> ¿cómo evaluamos la calidad y detectamos errores?</li>
+<li><strong>Gestionar:</strong> ¿qué hacemos cuando algo falla y cómo mejoramos?</li>
+</ol>
+<h2 id="y-en-colombia-qué-debo-tener-en-cuenta">Y en Colombia, ¿qué debo tener en cuenta?</h2>
+<p>Colombia cuenta desde el 14 de febrero de 2025 con una Política Nacional de Inteligencia Artificial, el <a href="https://www.dnp.gov.co/publicaciones/Planeacion/Paginas/conpes-4144-hoja-de-ruta-colombia-inteligencia-artificial-retos-actuales-transformacion-futura.aspx?ID=291">documento CONPES 4144</a>. Según el DNP, plantea seis ejes estratégicos, entre ellos gobernanza y principios éticos, prevención y mitigación de riesgos, y uso y adopción de la IA en el tejido empresarial, y propone, entre otras acciones, programas de formación para micro, pequeñas y medianas empresas. No fija metas específicas para empresas, así que es una referencia de contexto, no una lista de obligaciones.</p>
+<p>Si tu proyecto va a tratar datos personales de clientes o empleados, recuerda que en Colombia existe un régimen de protección de datos personales. Antes de automatizar procesos con datos personales, consulta con un abogado de confianza.</p>
+<h2 id="ejemplo-ilustrativo-una-ferretería-con-doce-empleados">Ejemplo ilustrativo: una ferretería con doce empleados</h2>
+<p><span class="chip">Ejemplo hipotético</span> Escenario ilustrativo, no un caso real ni una promesa de resultado.</p>
+<p>Una ferretería recibe pedidos y consultas de precio por WhatsApp. El dueño siente que su equipo pierde buena parte del día respondiendo lo mismo.</p>
+<ol type="1">
+<li><strong>Problema y resultado:</strong> responder las consultas de precio más rápido y sin errores en el catálogo.</li>
+<li><strong>Proceso elegido:</strong> consultas de precio y disponibilidad de los productos más vendidos.</li>
+<li><strong>Datos y reglas:</strong> se depura la lista de precios y se define que no se cargan datos de clientes.</li>
+<li><strong>Solución simple:</strong> un asistente que redacta la respuesta con la lista de precios aprobada, y un vendedor que la revisa antes de enviar.</li>
+<li><strong>Piloto:</strong> dos vendedores, un grupo limitado de productos, fecha de revisión acordada y comparación contra el tiempo de respuesta actual.</li>
+<li><strong>Decisión:</strong> si el resultado es bueno y los errores son bajos, se amplía el catálogo; si no, se corrige la lista de precios o se detiene.</li>
+</ol>
+<p>Fíjate en lo que no hace: no decide descuentos, no envía nada sin revisión y no usa datos personales.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Empezar por la herramienta.</strong> Elegir primero el producto y después buscarle un uso.</li>
+<li><strong>Querer automatizarlo todo.</strong> Un primer piloto grande es difícil de medir y de controlar.</li>
+<li><strong>Sin línea base.</strong> Sin saber cuánto tardaba antes, no puedes demostrar mejora.</li>
+<li><strong>Sin responsable.</strong> Si todos son responsables, nadie lo es.</li>
+<li><strong>Olvidar al equipo.</strong> Sin capacitación ni reglas de uso, la herramienta se abandona o se usa mal.</li>
+<li><strong>Pilotos sin fecha de decisión.</strong> Se alargan indefinidamente sin dar una conclusión.</li>
+<li><strong>Datos desordenados.</strong> La IA no corrige un catálogo, una base de clientes o unos procedimientos mal mantenidos.</li>
+</ul>
+<h2 id="qué-costos-considerar">Qué costos considerar</h2>
+<p>Sin cifras, porque dependen de cada caso: licencias o consumo de las herramientas, tiempo del equipo para preparar datos y probar, integración con tus sistemas, capacitación, mantenimiento y supervisión humana. Compara ese costo total con el valor del proceso, no solo con el precio de la herramienta.</p>
+<aside class="cta" id="recurso"><img src="/blog/implementar-ia-empresa/imagenes/06_roadmap-portada_1200x800.webp" alt="Portada del Roadmap de adopción de IA con páginas de plantillas para completar" width="1200" height="800" loading="lazy"><div><div class="k">Recurso gratuito</div><h2>Roadmap de adopción de IA para tu empresa</h2><p>Plantillas para recorrer los seis pasos: definir el problema, puntuar y elegir procesos, preparar datos y permisos, escribir el acta del piloto y decidir si se escala. Incluye un registro de riesgos con las cuatro preguntas de gobernanza.</p><a class="btn" href="/blog/implementar-ia-empresa/descargas/Roadmap_Adopcion_IA_Empresa_Nodulo.pdf" download>Descargar el roadmap (PDF)</a><small>Descarga directa, sin formulario. PDF de 5 páginas.</small></div></aside>
+<h2 id="conclusión">Conclusión</h2>
+<p>Implementar IA en una empresa es un ejercicio de gestión antes que de tecnología: un problema claro, un piloto pequeño, datos y permisos ordenados, una persona responsable y una decisión basada en evidencia. Hazlo así y cada paso te enseña algo, incluso cuando la decisión es detenerlo.</p>
+<h2 id="transparencia">Transparencia</h2>
+<p>En Nódulo diseñamos agentes de IA y automatizaciones para empresas. Por eso esta guía también te dice cuándo no necesitas IA todavía: preferimos que elijas la solución más simple que funcione.</p>
+<aside class="cta2" id="trabaja-con-nodulo"><h2>¿Quieres un acompañamiento para tu primer piloto?</h2><p>En Nódulo te ayudamos a elegir el proceso, preparar los datos y los permisos, diseñar el piloto y medir los resultados, con aprobación humana en cada acción sensible. Cuéntanos tu caso y lo revisamos juntos.</p><a class="btn" href="https://wa.me/573011288232">Hablar con Nódulo</a></aside>
+
+<h2>Preguntas frecuentes</h2><h3>¿Por dónde debe empezar una pyme?</h3><p>Por un solo proceso frecuente, acotado y de riesgo bajo, con un resultado medible y una persona responsable.</p><h3>¿Necesito un equipo técnico para implementar IA?</h3><p>Para un piloto con herramientas listas para usar, no necesariamente. Para integrarla con tus sistemas o construir agentes con permisos y trazabilidad, normalmente sí hace falta apoyo técnico.</p><h3>¿Cuánto tarda un piloto?</h3><p>Depende del proceso y de los datos. Lo importante es fijar desde el inicio una fecha de decisión y los criterios con que se evaluará.</p><h3>¿Qué datos no debería cargar en herramientas de IA?</h3><p>Define reglas internas: en general, evita cargar datos personales de clientes o empleados, información financiera sensible y secretos comerciales hasta haber revisado las condiciones de la herramienta y la normativa aplicable, con apoyo de un abogado.</p><h3>¿La IA reemplazará a mi equipo?</h3><p>Cambia tareas y flujos de trabajo. El resultado depende de cómo se rediseñe el trabajo y de que se mantenga el criterio humano en las decisiones.</p>
+<h2>Artículos relacionados</h2><ul class="rel"><li><a href="https://somosnodulo.com/blog/agentes-ia-empresas">Agentes de IA para empresas: qué son, cómo funcionan y qué tareas pueden realizar</a></li><li><a href="https://somosnodulo.com/blog/copilotos-asistentes-agentes-ia">Copilotos, asistentes y agentes de IA: diferencias y cuál necesita tu negocio</a></li><li><a href="https://somosnodulo.com/blog/procesos-empresariales-automatizar">15 procesos empresariales que puedes automatizar para ahorrar tiempo y dinero</a></li><li><a href="https://somosnodulo.com/blog/ia-privacidad-seguridad-gobernanza">IA en empresas: privacidad, seguridad y gobernanza antes de automatizar</a></li></ul>
+<h2>Fuentes</h2><ul class="src"><li>Anthropic, «Building effective agents»: <a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">https://www.anthropic.com/research/building-effective-agents</a></li><li>NIST, AI Risk Management Framework: núcleo (Govern, Map, Measure, Manage): <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" rel="noopener">https://airc.nist.gov/airmf-resources/airmf/5-sec-core/</a></li><li>DNP, «CONPES 4144: la hoja de ruta de Colombia en Inteligencia Artificial»: <a href="https://www.dnp.gov.co/publicaciones/Planeacion/Paginas/conpes-4144-hoja-de-ruta-colombia-inteligencia-artificial-retos-actuales-transformacion-futura.aspx?ID=291" rel="noopener">https://www.dnp.gov.co/publicaciones/Planeacion/Paginas/conpes-4144-hoja-de-ruta-colombia-inteligencia-artificial-retos-actuales-transformacion-futura.aspx?ID=291</a></li></ul>
+</article>
+</main><footer class="foot">Nódulo · Conecta · Automatiza · Potencia</footer></body></html>

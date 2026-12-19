@@ -1,0 +1,91 @@
+<!-- NOD-INS-008 · Pegar dentro del editor HTML/bloque personalizado del CMS. Estilos mínimos en estilos-articulo.css -->
+<h1>IA para informes, documentos y tareas administrativas: guía y kit de prompts</h1>
+<article>
+<p class="meta">Por Anuar F. Talaigua Almanza, CEO de Nódulo · 16 de diciembre de 2026 · Lectura de unos 9 min</p>
+<figure class="fig"><img src="imagenes/01_hero_ia-tareas-administrativas_1600x900.webp" alt="Escritorio con documentos, un informe con gráficos y una lista de verificación que representan tareas administrativas asistidas por IA" width="1600" height="900"></figure>
+<p>Son las seis de la tarde, falta el informe del mes, el acta de la reunión de la mañana y tres correos que nadie quiere escribir. Son tareas necesarias, repetitivas y fáciles de hacer mal con prisa. Justo donde una herramienta de IA puede ahorrarte el primer borrador.</p>
+<p>Pero un borrador no es un documento terminado. La IA puede resumir, ordenar y redactar; también puede equivocarse con una cifra, inventar un dato o mezclar nombres. Esta guía te enseña a pedirle bien las cosas, qué información no conviene pegarle y cómo revisar antes de enviar. Al final tienes un kit gratuito con doce prompts listos para adaptar y una lista de revisión.</p>
+<div class="takeaways">
+<h2 id="en-pocas-palabras">En pocas palabras</h2>
+<ul>
+<li>Usa la IA para el primer borrador de tareas administrativas repetitivas; la revisión y la firma siguen siendo tuyas.</li>
+<li>Un buen prompt tiene contexto, tarea, insumos, formato y criterios. Sé claro y directo, como a un colega nuevo.</li>
+<li>Antes de pegar información, define qué no se carga: datos personales, información financiera sensible y secretos comerciales.</li>
+<li>Revisa cifras, nombres, fechas y citas antes de enviar. Si no puedes verificar algo, no lo mandes.</li>
+<li>Guarda los prompts que funcionan en una biblioteca compartida del equipo.</li>
+</ul>
+</div>
+<figure class="fig"><img src="imagenes/02_anatomia-de-un-prompt_1600x740.webp" alt="Las seis piezas de un buen prompt administrativo: contexto, tarea, insumos, formato, criterios y verificación" width="1600" height="740" loading="lazy"><figcaption>Las seis piezas de un prompt administrativo.</figcaption></figure>
+<h2 id="qué-tareas-administrativas-se-aceleran-con-ia">Qué tareas administrativas se aceleran con IA</h2>
+<p>Buenos candidatos, porque son repetitivas y tienen un resultado fácil de revisar:</p>
+<ol type="1">
+<li><strong>Actas y resúmenes de reuniones</strong> a partir de notas o transcripciones.</li>
+<li><strong>Informes periódicos</strong> con estructura fija (ventas, gastos, avance de proyectos).</li>
+<li><strong>Correos y comunicaciones</strong> difíciles o repetitivas: cobros cordiales, respuestas a reclamos, comunicados internos.</li>
+<li><strong>Resumen de documentos largos:</strong> contratos, normas, propuestas de proveedores (siempre con revisión de quien conoce el tema).</li>
+<li><strong>Convertir texto desordenado en tablas,</strong> listas de tareas o cronogramas.</li>
+<li><strong>Revisión de redacción:</strong> claridad, tono y ortografía.</li>
+</ol>
+<p>No son buenos candidatos, sin supervisión: decisiones legales, cifras financieras que se firman, comunicaciones oficiales y cualquier cosa que no puedas verificar.</p>
+<h2 id="antes-de-pegar-información-define-qué-datos-se-cargan">Antes de pegar información: define qué datos se cargan</h2>
+<p>La primera pregunta no es qué pedirle a la IA, sino qué información le puedes dar.</p>
+<ul>
+<li><strong>Revisa el tipo de cuenta.</strong> Según OpenAI, por defecto no usa el contenido de sus planes para empresas (ChatGPT Business y Enterprise) para entrenar sus modelos, mientras que en los servicios para individuos puede usarlo salvo que desactives esa opción. Anthropic indica que por defecto no usa para entrenar los datos de sus productos comerciales (como Claude para el trabajo). Verifica siempre las condiciones vigentes de la herramienta y el plan que realmente usas.</li>
+<li><strong>Define reglas internas por escrito:</strong> qué sí, qué no y quién autoriza excepciones. Como mínimo, evita pegar datos personales de clientes o empleados, información financiera sensible y secretos comerciales hasta haber revisado condiciones y normativa.</li>
+<li><strong>Datos personales:</strong> la Ley 1581 de 2012 exige autorización previa, expresa e informada y definir la finalidad del tratamiento. Si el documento contiene datos de personas, consulta con un abogado de confianza antes de usarlo con una herramienta externa.</li>
+<li><strong>Anonimiza cuando puedas:</strong> cambia nombres, cédulas y valores por marcadores («Cliente A») y restitúyelos al final.</li>
+</ul>
+<h2 id="anatomía-de-un-buen-prompt">Anatomía de un buen prompt</h2>
+<p>La guía de Anthropic sobre cómo pedirle cosas a Claude coincide con el sentido común de cualquier jefe que delega: cuanto más claro y detallado seas, mejor resultado obtienes. Una prueba útil: si le entregaras las mismas instrucciones a un colega nuevo y se confundiría, la IA también. Un prompt administrativo suele tener seis piezas:</p>
+<ol type="1">
+<li><strong>Contexto:</strong> quién eres, para quién es y para qué sirve el documento.</li>
+<li><strong>Tarea:</strong> qué debe hacer, en un verbo claro («resume», «redacta», «ordena»).</li>
+<li><strong>Insumos:</strong> el texto o los datos sobre los que debe trabajar, separados del resto de la instrucción.</li>
+<li><strong>Formato:</strong> extensión, estructura, tono, idioma.</li>
+<li><strong>Criterios y límites:</strong> qué debe incluir, qué no puede inventar, qué hacer si falta información.</li>
+<li><strong>Verificación:</strong> pídele que marque los datos que no estén en el texto original.</li>
+</ol>
+<p>Un ejemplo para un acta de reunión:</p>
+<pre><code>Contexto: soy la coordinadora administrativa de una empresa de servicios. Necesito un acta para enviar al equipo.
+Tarea: redacta el acta de la reunión a partir de las notas de abajo.
+Formato: máximo una página. Secciones: asistentes, temas tratados, decisiones, tareas (responsable y fecha) y próximos pasos. Tono profesional y neutro.
+Criterios: usa solo lo que aparece en las notas. Si falta un responsable o una fecha, escribe [FALTA] en lugar de inventarlo.
+Notas: [pega aquí las notas]</code></pre>
+<h2 id="cuatro-casos-prácticos">Cuatro casos prácticos</h2>
+<p><strong>1. Informe mensual.</strong> Pega la tabla de cifras y pide un resumen de tres párrafos con lo más importante, las variaciones frente al mes anterior y dos preguntas para la gerencia. Verifica cada número contra la fuente.</p>
+<p><strong>2. Correo difícil.</strong> Describe la situación y el tono deseado y pide dos versiones: una más directa y otra más cordial. Elige, ajusta y envíalo tú.</p>
+<p><strong>3. Documento largo.</strong> Pide un resumen estructurado (objeto, obligaciones, plazos, riesgos que ves) e indica qué páginas respaldan cada punto. Una persona con conocimiento del tema lo revisa.</p>
+<p><strong>4. Texto desordenado a tabla.</strong> Pega notas sueltas y pide una tabla de tareas con responsable, fecha y estado; marca con [FALTA] lo que no esté.</p>
+<h2 id="cómo-revisar-antes-de-enviar">Cómo revisar antes de enviar</h2>
+<p>La IA redacta con seguridad, también cuando se equivoca. Una revisión rápida de cinco puntos:</p>
+<ol type="1">
+<li><strong>Cifras y cálculos:</strong> compáralos con la fuente.</li>
+<li><strong>Nombres, cargos y fechas:</strong> cotéjalos.</li>
+<li><strong>Afirmaciones y citas:</strong> ¿están en el texto original? Si no, elimínalas o verifícalas.</li>
+<li><strong>Tono y destinatario:</strong> ¿suena como tu empresa?</li>
+<li><strong>Confidencialidad:</strong> ¿el documento incluye algo que no debe salir?</li>
+</ol>
+<h2 id="ejemplo-ilustrativo-un-estudio-de-arquitectura-de-ocho-personas">Ejemplo ilustrativo: un estudio de arquitectura de ocho personas</h2>
+<p><span class="chip">Ejemplo hipotético</span> Escenario ilustrativo, no un caso real ni una promesa de resultado.</p>
+<p>La administradora del estudio recibe cada lunes las notas de la reunión de obra. Usa una plantilla de prompt del equipo para generar el borrador del acta, con las tareas, responsables y fechas. Las notas se anonimizan antes de pegarlas y el borrador siempre marca [FALTA] donde la información no existe. Ella revisa, completa y envía. El informe mensual a la gerencia sigue otra plantilla; las cifras salen del sistema contable y se verifican a mano antes de enviarse.</p>
+<p>No usa la IA para decidir pagos, interpretar contratos ni responder reclamos sin revisión.</p>
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+<ul>
+<li><strong>Pegar todo sin pensar en la confidencialidad.</strong> Define reglas antes.</li>
+<li><strong>Prompts vagos:</strong> «hazme un informe» produce un informe genérico.</li>
+<li><strong>No pedir que marque lo faltante.</strong> La IA tiende a rellenar los huecos.</li>
+<li><strong>Enviar sin revisar.</strong> Una cifra equivocada puede costar más que el tiempo ahorrado.</li>
+<li><strong>Cada persona con sus propios prompts.</strong> Una biblioteca compartida da consistencia y ahorra tiempo.</li>
+<li><strong>Usar la IA donde se requiere criterio profesional.</strong> Ahí es apoyo, no reemplazo.</li>
+</ul>
+<aside class="cta" id="recurso"><img src="imagenes/04_kit-prompts-portada_1200x800.webp" alt="Portada del kit de prompts administrativos con tarjetas de prompts y una lista de revisión" width="1200" height="800" loading="lazy"><div><div class="k">Recurso gratuito</div><h2>Kit de prompts administrativos y lista de revisión</h2><p>Doce prompts listos para adaptar (actas, informes, correos, resúmenes, tablas y más), una ficha de reglas de uso para tu equipo y una lista de revisión antes de enviar cualquier documento hecho con IA.</p><a class="btn" href="descargas/Kit_Prompts_Administrativos_Nodulo.pdf" download>Descargar el kit (PDF)</a><small>Descarga directa, sin formulario. PDF con campos para completar.</small></div></aside>
+<h2 id="conclusión">Conclusión</h2>
+<p>La IA es útil para las tareas administrativas cuando le pides con claridad, le das solo la información que puedes compartir y revisas el resultado como si lo hubiera escrito un asistente nuevo. Empieza con un solo tipo de documento, mejora el prompt con el uso y compártelo con el equipo.</p>
+<h2 id="transparencia">Transparencia</h2>
+<p>En Nódulo diseñamos automatizaciones y agentes de IA para empresas. Por eso te decimos también cuándo basta con un buen prompt y un poco de disciplina.</p>
+<aside class="cta2" id="trabaja-con-nodulo"><h2>¿Quieres automatizar tus informes y documentos?</h2><p>En Nódulo diseñamos flujos que preparan borradores de informes, actas y comunicaciones con tus propias plantillas y reglas de datos, con revisión humana antes de enviar. Cuéntanos qué documentos repites y lo revisamos juntos.</p><a class="btn" href="https://wa.me/573011288232">Hablar con Nódulo</a></aside>
+
+<h2>Preguntas frecuentes</h2><h3>¿Qué tareas administrativas puedo hacer con IA?</h3><p>Actas y resúmenes de reuniones, informes periódicos, correos repetitivos, resúmenes de documentos, conversión de texto desordenado en tablas y revisión de redacción, siempre con revisión humana.</p><h3>¿Es seguro pegar información de mi empresa en una herramienta de IA?</h3><p>Depende de la herramienta, el plan y la información. Define reglas internas, revisa las condiciones del plan que usas y evita cargar datos personales, información financiera sensible y secretos comerciales sin revisión.</p><h3>¿Cómo hago un buen prompt?</h3><p>Incluye contexto, tarea, insumos, formato y criterios, y pide que marque lo que falte en lugar de inventarlo.</p><h3>¿La IA puede equivocarse en un informe?</h3><p>Sí. Puede errar con cifras, nombres o fechas. Verifica siempre contra la fuente antes de enviar.</p><h3>¿Debo consultar con un abogado?</h3><p>Si los documentos incluyen datos personales, consulta cómo cumplir la Ley 1581 de 2012 antes de usarlos con herramientas externas.</p>
+<h2>Artículos relacionados</h2><ul class="rel"><li><a href="https://somosnodulo.com/blog/procesos-empresariales-automatizar">15 procesos empresariales que puedes automatizar para ahorrar tiempo y dinero</a></li><li><a href="https://somosnodulo.com/blog/implementar-ia-empresa">Cómo implementar inteligencia artificial en una empresa: guía paso a paso</a></li><li><a href="https://somosnodulo.com/blog/herramientas-ia-empresas">Mejores herramientas de IA para empresas: cómo elegir según la tarea</a></li><li><a href="https://somosnodulo.com/blog/prompts-profesionales-empresas">Prompts profesionales para empresas: guía, plantilla y biblioteca por área</a></li></ul>
+<h2>Fuentes</h2><ul class="src"><li>Anthropic, «Prompting best practices»: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct" rel="noopener">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct</a></li><li>OpenAI, «Enterprise privacy at OpenAI»: <a href="https://openai.com/enterprise-privacy/" rel="noopener">https://openai.com/enterprise-privacy/</a></li><li>OpenAI, «How your data is used to improve model performance»: <a href="https://help.openai.com/en/articles/5722486-data-controls-faq" rel="noopener">https://help.openai.com/en/articles/5722486-data-controls-faq</a></li><li>Anthropic, «Is my data used for model training?»: <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noopener">https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training</a></li><li>Ley 1581 de 2012 (Función Pública): <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981" rel="noopener">https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981</a></li></ul>
+</article>
