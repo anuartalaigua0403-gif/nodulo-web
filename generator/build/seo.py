@@ -58,7 +58,7 @@ P = {
  'panel': (None,None,None,'Panel','—','Privada (noindex)'),
 }
 NOINDEX = {'login','panel'}
-TEAM = [('Anuar Talaigua','CEO y fundador'),('Dianis Almanza','Ejecutiva comercial'),('Karina García','Líder de procesos digitales')]
+TEAM = [('Anuar Talaigua','CEO y fundador'),('Dianis Almanza','Ejecutiva comercial')]
 SERVICE_TYPE = {'paginas-web':'Diseño de páginas web y landing pages','tienda-virtual':'Tienda virtual (comercio electrónico)','dashboards':'Dashboards e inteligencia de negocios','nodulo-conversa':'Automatización de WhatsApp y bandeja unificada de atención','flujos-y-procesos':'Automatización de procesos empresariales','soluciones-a-medida':'Desarrollo de software a medida e integraciones','agentes-ia':'Agentes de inteligencia artificial para empresas'}
 
 def url(slug): return SITE + '/' if slug=='index' else f'{SITE}/{slug}.html'

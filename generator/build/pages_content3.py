@@ -25,8 +25,7 @@ DBIO="""<p>Profesional del derecho con enfoque en contratación, gestión juríd
 <p>Se caracteriza por su versatilidad, creatividad y capacidad de adaptación a diferentes entornos y desafíos. Integra su conocimiento jurídico con una marcada vocación por el marketing, la comunicación y la creación de contenido, aportando nuevas perspectivas al desarrollo de estrategias y proyectos.</p>
 <p>Su habilidad para conectar personas, formar equipos y promover el trabajo colaborativo impulsa una cultura organizacional creativa, dinámica y orientada a resultados.</p>"""
 TEAM=[('Anuar Talaigua','CEO · Fundador','anuar','Founder &amp; CEO | Contador Público | Especialista en Tributaria',ABIO),
-('Dianis Almanza','Ejecutiva comercial','dianis','Legal &amp; Creative Strategy | Abogada',DBIO),
-('Karina García','Líder de procesos digitales','karina','Líder de Procesos de Inteligencia Artificial | Economista | Analista &amp; Estratega',KBIO)]
+('Dianis Almanza','Ejecutiva comercial','dianis','Legal &amp; Creative Strategy | Abogada',DBIO)]
 tm=''
 for i,(n,r,f,h4,bio) in enumerate(TEAM):
     fn=n.split()[0]
